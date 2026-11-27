@@ -64,7 +64,14 @@ import './styles.css'
       if (!(event.target instanceof Element) || event.defaultPrevented) return
       const button = event.target.closest('button[data-theme-switch]')
       if (button && !button.disabled) {
-        setPreference(resolve() === 'dark' ? 'light' : 'dark')
+        const next = resolve() === 'dark' ? 'light' : 'dark'
+        const system = media.matches ? 'dark' : 'light'
+        // Landing on the OS scheme returns to following the system.
+        setPreference(
+          themeConfig.defaultPreference === 'system' && next === system
+            ? 'system'
+            : next
+        )
       }
     })
     document.addEventListener('DOMContentLoaded', () => apply(), { once: true })

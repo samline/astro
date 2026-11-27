@@ -1,14 +1,15 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
 interface Props extends HTMLAttributes<'svg'> {
-  name: 'search' | 'menu' | 'chevron'
+  name: 'search' | 'menu' | 'chevron' | 'copy'
   size?: string
 }
 const { name, size = '1.125rem', class: className, ...attributes } = Astro.props
 const paths = {
   search: 'm16 16 4 4',
   chevron: 'M6 9l6 6 6-6',
-  menu: 'M4 6h16M4 12h16M4 18h16'
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  copy: 'M5 15V6a2 2 0 0 1 2-2h9'
 }
 ---
 
@@ -26,5 +27,6 @@ const paths = {
   stroke-linejoin="round"
 >
   {name === 'search' && <circle cx="10.5" cy="10.5" r="6.5" />}
+  {name === 'copy' && <rect x="9" y="8" width="11" height="12" rx="2" />}
   <path d={paths[name]} />
 </svg>

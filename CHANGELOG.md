@@ -6,6 +6,11 @@ All notable changes to `@samline/astro` are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The starter layout declares `<meta name="color-scheme" content="light dark">`, so native controls and the page background follow the system before styles load.
+- The theme toggle returns to the `system` preference when `defaultPreference` is `system` and the next theme equals the system scheme, instead of storing an explicit value that would stop following the system.
+
 ## [7.29.0] - 2026-11-16
 
 ### Changed

@@ -125,13 +125,17 @@ const t = getI18n(Astro)
   .article :global(.code-frame) {
     margin: var(--space-lg) 0;
   }
-  .article :global(table:not([data-ui], [data-ui] *)) {
-    display: block;
-    overflow-x: auto;
-    width: 100%;
+  .article :global(.table-scroll) {
     max-width: 100%;
-    border-collapse: collapse;
+    overflow-x: auto;
     margin: 1.5rem 0;
+  }
+  .article :global(.table-scroll:focus-visible:not([data-ui] *)) {
+    outline-offset: -0.1875rem;
+  }
+  .article :global(table:not([data-ui], [data-ui] *)) {
+    width: 100%;
+    border-collapse: collapse;
     font-size: 0.8125rem;
     line-height: 1.7;
   }

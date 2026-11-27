@@ -142,3 +142,7 @@ class vocabulary. Keep its diagrams semantically faithful (for example, event-al
 directional content tracks with playback controls). Avoid SVG IDs and fragment
 references: Ticker repeats inline artwork. Keep decorative SVGs under the existing
 aria-hidden wrapper and preserve the original Utils MIT notice.
+
+## Modern web guidance
+
+Ported from the package-landing-docs template review of Google Chrome's modern-web-guidance. Tabs no longer change `font-weight` when selected, so selection never changes the tab's dimensions; the filled pill still marks it. `Fonts.astro` and `shared/styles/theme.css` add metric-matched local fallbacks (`Inter Fallback` over Arial, `Instrument Serif Fallback` over Times New Roman Italic) with the template's exact values; `font-size-adjust` is not combined with them. The docs drop `scrollbar-width: thin`. Theme-color metas carry the page backgrounds (#faf9fc light, #1d1c23 dark, the Astro site's existing `--theme-bg` values) and follow the resolved theme; choosing the scheme the system already has removes the stored override. The copy icon is SVG and docs tables scroll inside a labelled focusable region. Only the Tabs, Fonts and theme.css fingerprints were updated after source review; they match the template's.

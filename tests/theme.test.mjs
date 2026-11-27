@@ -144,6 +144,28 @@ test('theme is applied before body parsing; switches synchronize and persist a n
   assert.equal(app.api.getTheme(), 'light')
 })
 
+test('toggling to the system scheme returns to the system preference', () => {
+  const app = browser({ dark: true })
+  const button = new Button()
+  app.document.buttons = [button]
+  app.document.dispatchEvent({ type: 'DOMContentLoaded' })
+  app.document.dispatchEvent({ type: 'click', target: new Element(button) })
+  assert.equal(app.api.getPreference(), 'light')
+  app.document.dispatchEvent({ type: 'click', target: new Element(button) })
+  assert.equal(app.api.getTheme(), 'dark')
+  assert.equal(app.api.getPreference(), 'system')
+  assert.equal(app.values.get(themeConfig.storageKey), 'system')
+  const pinned = browser({
+    dark: true,
+    defaultPreference: 'dark',
+    saved: 'light'
+  })
+  const other = new Button()
+  pinned.document.buttons = [other]
+  pinned.document.dispatchEvent({ type: 'click', target: new Element(other) })
+  assert.equal(pinned.api.getPreference(), 'dark')
+})
+
 test('system changes apply only in automatic mode; storage changes synchronize other tabs', () => {
   const app = browser()
   app.media.matches = true
