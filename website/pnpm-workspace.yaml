@@ -3,7 +3,7 @@ packages:
   - docs
   - shared
 minimumReleaseAgeExclude:
-  - '@samline/drawer@5.1.2'
+  - '@samline/*'
 # Keep emnapi on its stable line: peers otherwise resolve 2.0.0 betas mixed
 # with 1.11, which breaks `astro check` (bridge.setLastError).
 overrides:
