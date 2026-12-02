@@ -181,7 +181,9 @@ test(
       'accessibility',
       'frontend-design',
       'codebase-memory',
-      'deploy-to-vercel'
+      'deploy-to-vercel',
+      'prototype',
+      'learn-taste'
     ])
       assert.ok(
         files.includes(`package/template/.agents/skills/${name}/SKILL.md`),

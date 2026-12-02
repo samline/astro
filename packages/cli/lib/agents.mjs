@@ -11,7 +11,9 @@ export const agentSkillNames = [
   'codebase-memory',
   'deploy-to-vercel',
   'frontend-design',
+  'learn-taste',
   'modern-web-guidance',
+  'prototype',
   'seo',
   'tailwind-css-patterns',
   'typescript-advanced-types',
@@ -60,6 +62,12 @@ client-side JavaScript work.
 For a new project or design handoff, use samline-project-kickoff and its
 [copyable prompt](./samline-project-kickoff/references/kickoff-prompt.md).
 It is available guidance; generation does not run a design review automatically.
+
+prototype (several variants of a UI behind a picker, then keep the winner) and
+learn-taste (turns the client's design corrections into DESIGN.md rules and
+checks) are available when a project needs them; nothing runs them
+automatically. Their examples assume React, Motion and Tailwind: follow this
+project's stack and conventions instead.
 `
 }
 

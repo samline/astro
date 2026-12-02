@@ -4,6 +4,14 @@ All notable changes to `@samline/astro` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Generated projects include the `prototype` and `learn-taste` skills from
+  emilkowalski/skills (MIT), available for comparing UI variants and for
+  turning a client's design corrections into `DESIGN.md` rules.
+
 ## [7.31.0] - 2026-12-02
 
 ### Changed

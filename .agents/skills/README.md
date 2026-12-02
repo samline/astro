@@ -16,6 +16,8 @@ Read the relevant SKILL.md before applying a workflow.
 | [typescript-advanced-types](./typescript-advanced-types/SKILL.md) | wshobson/agents                     |
 | [vite](./vite/SKILL.md)                                           | antfu/skills                        |
 | [codebase-memory](./codebase-memory/SKILL.md)                     | DeusData/codebase-memory-mcp        |
+| [prototype](./prototype/SKILL.md)                                 | emilkowalski/skills                 |
+| [learn-taste](./learn-taste/SKILL.md)                             | emilkowalski/skills                 |
 
 Use Codebase Memory for structural codebase inspection. Connect through MCP
 or install the official CLI if it is missing. Read source for coverage gaps and
@@ -23,6 +25,12 @@ state runtime limits.
 
 The root skills-lock.json belongs to autoskills and retains source hashes.
 The local codebase-memory copy is separate from registry-managed entries. Preserve upstream skill files when formatting project docs.
+
+prototype and learn-taste (emilkowalski/skills, MIT, pinned in
+skills-lock.json) are seeded into generated projects for client design work:
+comparing UI variants and recording a client's corrections in DESIGN.md. This
+repository does not use them for its own work. Keep their trees unmodified;
+their React, Motion and Tailwind examples yield to project conventions.
 
 Project conventions override generic examples: Astro 7.4, SSG/Server Islands,
 pnpm installs, Bun execution, arrows, modular dictionaries, English developer
