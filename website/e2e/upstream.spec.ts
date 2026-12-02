@@ -49,8 +49,16 @@ test('delayed scripts reserve command and tab geometry without hiding source', a
   try {
     await page.goto('./', { waitUntil: 'commit' })
     await page.locator('footer').waitFor({ state: 'attached' })
+    // Metric fallback faces use only local() sources (Arial, Times New Roman),
+    // which Linux CI does not install: loading them rejects with NetworkError.
     await page.evaluate(() =>
-      Promise.all(Array.from(document.fonts, (font) => font.load()))
+      Promise.all(
+        Array.from(document.fonts)
+          .filter(
+            (font) => !font.family.replace(/["']/g, '').endsWith(' Fallback')
+          )
+          .map((font) => font.load())
+      )
     )
     const command = page.locator('.install-shortcut')
     const tabs = page.locator('.playground [data-tabs]').first()
