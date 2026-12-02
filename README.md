@@ -298,6 +298,14 @@ Generated projects include the original
 conventions and fresh project memory. Agents can use them to follow the installed
 features, translated UI and section ownership without importing maintainer history.
 
+The bundled [Modern Web Guidance skill](.agents/skills/modern-web-guidance/SKILL.md)
+and its reference guides are available in every generated project for HTML, CSS
+and client-side JavaScript work.
+
+The bundled [Codebase Memory skill](.agents/skills/codebase-memory/SKILL.md)
+uses MCP or the CLI for structural codebase inspection and explains how to
+install the official CLI when it is needed.
+
 For design-led projects, the bundled
 [samline-project-kickoff skill](.agents/skills/samline-project-kickoff/SKILL.md)
 provides setup, design inventory and staged handoff guidance. Start with its

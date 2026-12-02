@@ -52,11 +52,10 @@ skills is retained in the root skills-lock.json. Preserve upstream files.
 
 ${rows.join('\n')}
 
-Codebase-memory checks for its CLI before project work. If missing, ask whether
-the user wants to install it and wait before installing. When installed, always
-use the skill for codebase inspection through MCP or its documented CLI, with
-source reads for coverage gaps. Copying skills installs no external executable
-or client configuration. Deployment guidance does not itself deploy the project.
+Use Codebase Memory through MCP or its CLI for structural codebase inspection.
+If neither is available, follow the bundled skill to install the official CLI.
+Read source for coverage gaps. Modern Web Guidance applies to HTML, CSS and
+client-side JavaScript work.
 
 For a new project or design handoff, use samline-project-kickoff and its
 [copyable prompt](./samline-project-kickoff/references/kickoff-prompt.md).

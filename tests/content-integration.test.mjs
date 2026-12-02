@@ -137,8 +137,10 @@ export const POST = () => { throw new Error('Write authorization must reject bef
         path.join(root, 'node_modules/astro/bin/astro.mjs'),
         'dev',
         '--ignore-lock',
-        // Inline CLI config survives Astro's occasional startup restart; the
-        // file-based port alone can be lost, leaving the server on 5173.
+        // Watch the fixture config explicitly so a generated preference file
+        // cannot trigger a dev-server restart during startup.
+        '--config',
+        'astro.config.mjs',
         '--host',
         '127.0.0.1',
         '--port',
@@ -181,11 +183,8 @@ export const POST = () => { throw new Error('Write authorization must reject bef
       })
       return { status: response.status, body: result.data ?? result.error }
     }
-    // Initial content synchronization can trigger a Vite restart just after
-    // the process starts. Retry only a refused or still-unanswered startup
-    // connection, never an HTTP response or a content/schema error. Loaded CI
-    // runners can take well over 10s to answer the first request, so keep
-    // retrying until a fixed deadline before reporting that it never listened.
+    // Retry only a refused or still-unanswered startup connection, never an
+    // HTTP response or a content/schema error.
     const startupDeadline = Date.now() + 45000
     let snapshotResponse
     for (;;) {

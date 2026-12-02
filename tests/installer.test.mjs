@@ -334,6 +334,30 @@ for (const deployment of [
         const skillMetadata = await readJSON(
           path.join(destination, 'skills-lock.json')
         )
+        const webGuidance = 'modern-web-guidance'
+        assert.equal(
+          skillMetadata.skills[webGuidance].source,
+          'GoogleChrome/modern-web-guidance'
+        )
+        for (const file of ['SKILL.md', 'guides/ui-atoms/icons.md']) {
+          const relative = path.join('.agents/skills', webGuidance, file)
+          assert.equal(
+            await readFile(path.join(destination, relative), 'utf8'),
+            await readFile(path.join(root, relative), 'utf8')
+          )
+        }
+        const codebaseMemory = '.agents/skills/codebase-memory'
+        for (const file of ['SKILL.md', 'LICENSE']) {
+          const relative = path.join(codebaseMemory, file)
+          assert.equal(
+            await readFile(path.join(destination, relative), 'utf8'),
+            await readFile(path.join(root, relative), 'utf8')
+          )
+        }
+        assert.match(
+          await readFile(path.join(destination, 'AGENTS.md'), 'utf8'),
+          /Use the connected MCP server or install the official CLI/
+        )
         assert.equal(
           Boolean(skillMetadata.skills['deploy-to-vercel']),
           deployment === 'vercel'

@@ -1,28 +1,41 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
 interface Props extends HTMLAttributes<'svg'> {
-  name: 'search' | 'menu' | 'chevron' | 'copy'
+  name: keyof typeof paths
   size?: string
+  weight?: number
 }
-const { name, size = '1.125rem', class: className, ...attributes } = Astro.props
+const {
+  name,
+  size = '1.125rem',
+  weight = 1.6,
+  class: className,
+  ...attributes
+} = Astro.props
 const paths = {
   search: 'm16 16 4 4',
   chevron: 'M6 9l6 6 6-6',
   menu: 'M4 6h16M4 12h16M4 18h16',
+  'arrow-right': 'M5 12h14M13 5l7 7-7 7',
+  'arrow-left': 'M19 12H5M11 5l-7 7 7 7',
+  'arrow-up': 'M12 19V5M5 11l7-7 7 7',
+  'arrow-down': 'M12 5v14M5 13l7 7 7-7',
+  'arrow-up-right': 'M7 17 17 7M8 7h9v9',
   copy: 'M5 15V6a2 2 0 0 1 2-2h9'
 }
 ---
 
 <svg
   {...attributes}
-  class:list={[className]}
+  class:list={['icon', className]}
   aria-hidden="true"
+  focusable="false"
   width={size}
   height={size}
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
-  stroke-width="1.6"
+  stroke-width={weight}
   stroke-linecap="round"
   stroke-linejoin="round"
 >
@@ -30,3 +43,9 @@ const paths = {
   {name === 'copy' && <rect x="9" y="8" width="11" height="12" rx="2" />}
   <path d={paths[name]} />
 </svg>
+
+<style>
+  .icon {
+    flex-shrink: 0;
+  }
+</style>

@@ -96,8 +96,8 @@ export default {
         'Intl formatting',
         'Reduced motion safe'
       ],
-      href: 'https://samline.github.io/utils/counter/',
-      docs: 'https://samline.github.io/utils/docs/counter/'
+      href: 'https://samline.github.io/counter/',
+      docs: 'https://samline.github.io/counter/docs/'
     },
     {
       id: 'debounce',
@@ -111,8 +111,8 @@ export default {
         'cancel, flush, pending',
         'React, Vue and Svelte'
       ],
-      href: 'https://samline.github.io/utils/debounce/',
-      docs: 'https://samline.github.io/utils/docs/debounce/'
+      href: 'https://samline.github.io/debounce/',
+      docs: 'https://samline.github.io/debounce/docs/'
     },
     {
       id: 'horizontal-scroll',
@@ -126,8 +126,8 @@ export default {
         'Keyboard focus follows',
         'Native swipe fallback'
       ],
-      href: 'https://samline.github.io/utils/horizontal-scroll/',
-      docs: 'https://samline.github.io/utils/docs/horizontal-scroll/'
+      href: 'https://samline.github.io/horizontal-scroll/',
+      docs: 'https://samline.github.io/horizontal-scroll/docs/'
     },
     {
       id: 'is-visible',
@@ -141,8 +141,8 @@ export default {
         'Shared observers',
         'React, Vue and Svelte'
       ],
-      href: 'https://samline.github.io/utils/is-visible/',
-      docs: 'https://samline.github.io/utils/docs/is-visible/'
+      href: 'https://samline.github.io/is-visible/',
+      docs: 'https://samline.github.io/is-visible/docs/'
     },
     {
       id: 'reveal',
@@ -156,8 +156,8 @@ export default {
         'Cascades and repeat',
         'CSS-only scrub'
       ],
-      href: 'https://samline.github.io/utils/reveal/',
-      docs: 'https://samline.github.io/utils/docs/reveal/'
+      href: 'https://samline.github.io/reveal/',
+      docs: 'https://samline.github.io/reveal/docs/'
     },
     {
       id: 'scroll-spy',
@@ -171,8 +171,8 @@ export default {
         'Steady on click',
         'Long tables of contents'
       ],
-      href: 'https://samline.github.io/utils/scroll-spy/',
-      docs: 'https://samline.github.io/utils/docs/scroll-spy/'
+      href: 'https://samline.github.io/scroll-spy/',
+      docs: 'https://samline.github.io/scroll-spy/docs/'
     },
     {
       id: 'scroll-to',
@@ -182,8 +182,8 @@ export default {
       description:
         'Smooth scrolling to anchors and elements with offsets for fixed headers, alignment, easing, focus and history, in the page or any container.',
       highlights: ['Header offsets', 'Focus follows', 'Promise on arrival'],
-      href: 'https://samline.github.io/utils/scroll-to/',
-      docs: 'https://samline.github.io/utils/docs/scroll-to/'
+      href: 'https://samline.github.io/scroll-to/',
+      docs: 'https://samline.github.io/scroll-to/docs/'
     },
     {
       id: 'string',
@@ -197,8 +197,8 @@ export default {
         'slugify, cases, truncate',
         'Server and browser'
       ],
-      href: 'https://samline.github.io/utils/string/',
-      docs: 'https://samline.github.io/utils/docs/string/'
+      href: 'https://samline.github.io/string/',
+      docs: 'https://samline.github.io/string/docs/'
     },
     {
       id: 'theme',
@@ -212,8 +212,8 @@ export default {
         'Light, dark or system',
         'In sync across tabs'
       ],
-      href: 'https://samline.github.io/utils/theme/',
-      docs: 'https://samline.github.io/utils/docs/theme/'
+      href: 'https://samline.github.io/theme/',
+      docs: 'https://samline.github.io/theme/docs/'
     }
   ]
 } as const

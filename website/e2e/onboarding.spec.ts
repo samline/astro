@@ -100,6 +100,15 @@ test('personal packages use their curated published websites', async ({
   await expect(
     section.getByRole('link', { name: 'Forms', exact: true })
   ).toHaveAttribute('href', 'https://samline.github.io/forms/')
+  await expect(
+    section.getByRole('link', { name: 'Counter', exact: true })
+  ).toHaveAttribute('href', 'https://samline.github.io/counter/')
+  await expect(
+    section.getByRole('link', { name: 'Counter: Documentation', exact: true })
+  ).toHaveAttribute('href', 'https://samline.github.io/counter/docs/')
+  await expect(
+    section.locator('a[href^="https://samline.github.io/utils/"]')
+  ).toHaveCount(0)
   await expect(section).not.toContainText('Website coming next')
 })
 

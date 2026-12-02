@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
+import Icon from './Icon.astro'
 interface Props extends HTMLAttributes<'a'> {
   href: string
   tone?: 'default' | 'closing'
@@ -11,6 +12,15 @@ const {
   class: className,
   ...attributes
 } = Astro.props
+const url = new URL(attributes.href, Astro.url)
+const external =
+  url.origin !== Astro.url.origin && url.origin !== Astro.site?.origin
+const download = attributes.download != null && attributes.download !== false
+const icon = download
+  ? 'arrow-down'
+  : external
+    ? 'arrow-up-right'
+    : 'arrow-right'
 ---
 
 <a
@@ -23,7 +33,7 @@ const {
   ]}
 >
   <slot />
-  <span aria-hidden="true">↗</span>
+  <Icon name={icon} size="1em" weight={2} />
 </a>
 
 <style>

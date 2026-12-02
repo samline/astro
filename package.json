@@ -1,7 +1,7 @@
 {
   "name": "@samline/astro",
   "type": "module",
-  "version": "7.30.0",
+  "version": "7.31.0",
   "private": true,
   "license": "MIT",
   "packageManager": "pnpm@12.9.1",
@@ -34,8 +34,8 @@
     "site:verify": "bun run --cwd website verify"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "@astrojs/vercel": "11.0.17",
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/vercel": "12.0.0",
     "@fontsource-variable/inter": "^5.3.0",
     "@fortawesome/fontawesome-common-types": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
@@ -43,13 +43,13 @@
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@samline/formatter": "latest",
     "@samline/forms": "latest",
-    "astro": "^7.4.12",
-    "better-auth": "^1.7.12",
+    "astro": "^7.4.14",
+    "better-auth": "^1.7.29",
     "ldrs": "^1.1.9",
-    "nodemailer": "^10.2.1",
+    "nodemailer": "^10.6.2",
     "pg": "^8.23.1",
-    "sharp": "0.35.5",
-    "vanilla-cookieconsent": "^3.1.0"
+    "sharp": "0.35.6",
+    "vanilla-cookieconsent": "^3.3.0"
   },
   "overrides": {
     "@vercel/routing-utils": {
@@ -66,15 +66,15 @@
     "@astrojs/check": "0.9.12",
     "@emnapi/core": "1.11.3",
     "@emnapi/runtime": "1.11.3",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "24.19.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "24.19.4",
     "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
-    "prettier": "3.9.10",
-    "prettier-plugin-astro": "1.1.1",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "6.0.3",
-    "vite": "8.3.8"
+    "vite": "8.4.0"
   }
 }

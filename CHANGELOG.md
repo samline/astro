@@ -4,6 +4,18 @@ All notable changes to `@samline/astro` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [7.31.0] - 2026-12-02
+
+### Changed
+
+- Generated projects use Astro 7.4.14, Vite 8.4.0, Tailwind CSS 4.3.5 and
+  updated tooling and integrations. The Vercel, Netlify, Cloudflare and
+  standalone Node deployment profiles use updated adapters.
+- Generated projects point agents to the bundled Modern Web Guidance skill
+  before working on HTML, CSS or client-side JavaScript.
+- The bundled Codebase Memory skill guides agents through installing the CLI
+  when missing and using the graph for structural codebase inspection.
+
 ## [7.30.0] - 2026-11-27
 
 ### Changed

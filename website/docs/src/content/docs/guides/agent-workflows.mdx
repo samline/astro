@@ -88,20 +88,18 @@ Extract at the project root to obtain `.agents/skills/codebase-memory/`. Compare
 existing instructions before replacing them. This ZIP contains no executable,
 index database, private project name or agent configuration.
 
-The agent first checks whether `codebase-memory-mcp` is installed. If it is
-missing, it must ask whether you want to install the external CLI and wait for
-your answer before installation. You can decline and continue with source-based
-inspection. Approval applies to the agreed executable/client setup, not every
-agent integration. Consult the [upstream installation instructions](https://github.com/DeusData/codebase-memory-mcp#quick-start)
-for the current platform-specific method; this CLI is not an Astro npm dependency.
+For structural code exploration, the agent uses Codebase Memory through an
+available MCP connector or the installed `codebase-memory-mcp` CLI. If neither
+is available, the agent installs the supported CLI for the current platform
+using the [official installation instructions](https://github.com/DeusData/codebase-memory-mcp#quick-start)
+and follows any approvals required by the environment. Project creation copies
+the skill files. The agent sets up the separate CLI when code exploration needs it.
 
-When the CLI is installed, the project instructions require the agent to use this
-skill for codebase inspection through MCP or the documented CLI. It discovers
-the matching repository index and checks evidence coverage; incomplete/stale
-graphs still need source reads. A permission/runtime failure is reported as such,
-not treated as permission to reinstall or delete an index. Installing a skill and
-installing its runtime are separate actions. Pure prose tasks need no unrelated
-graph query, and a runtime failure does not block other authorized work.
+The agent checks the matching repository index and its evidence coverage.
+Incomplete or stale indexes require checking the affected source files. If an
+environment restriction or a runtime failure prevents graph access, the agent
+reports the limitation, inspects the relevant source and continues the work it
+can verify.
 
 The bundled AGENTS entry point establishes this convention for new projects.
 For an older project, reconcile the same rule with its current agent instructions
@@ -134,18 +132,19 @@ provider connection works.
 Read `.agents/README.md` first, then `.agents/skills/README.md` for the generated
 project's actual catalog and provenance. Bundled guidance serves different tasks:
 
-| Skill                               | Purpose                                                                                            |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `samline-project-kickoff`           | Setup, design evidence, asset inventory and staged handoff.                                        |
-| `view-transitions`                  | ClientRouter setup, page-transition effects and the mistakes to avoid.                             |
-| `samline-astro`                     | This distribution's ownership, dictionaries, installed features and maintenance boundaries.        |
-| `astro`                             | Astro framework workflows and APIs.                                                                |
-| `frontend-design`                   | Visual direction when the task calls for design decisions.                                         |
-| `tailwind-css-patterns`             | Styling and responsive composition.                                                                |
-| `accessibility`, `seo`              | Accessibility and search visibility work.                                                          |
-| `typescript-advanced-types`, `vite` | Relevant type-system and build-tool work.                                                          |
-| `codebase-memory`                   | Required codebase inspection when the CLI is installed; asks before installation if it is missing. |
-| `deploy-to-vercel`                  | Vercel workflows; included only when Vercel is selected.                                           |
+| Skill                               | Purpose                                                                                       |
+| ----------------------------------- | --------------------------------------------------------------------------------------------- |
+| `samline-project-kickoff`           | Setup, design evidence, asset inventory and staged handoff.                                   |
+| `view-transitions`                  | ClientRouter setup, page-transition effects and the mistakes to avoid.                        |
+| `samline-astro`                     | This distribution's ownership, dictionaries, installed features and maintenance boundaries.   |
+| `astro`                             | Astro framework workflows and APIs.                                                           |
+| `frontend-design`                   | Visual direction when the task calls for design decisions.                                    |
+| `tailwind-css-patterns`             | Styling and responsive composition.                                                           |
+| `accessibility`, `seo`              | Accessibility and search visibility work.                                                     |
+| `typescript-advanced-types`, `vite` | Relevant type-system and build-tool work.                                                     |
+| `codebase-memory`                   | Required for structural code exploration. Uses MCP or installs the supported CLI when needed. |
+| `modern-web-guidance`               | Current web platform guidance for HTML, CSS, accessibility and client-side JavaScript.        |
+| `deploy-to-vercel`                  | Vercel workflows; included only when Vercel is selected.                                      |
 
 Skills guide the agent; they do not install the named tools, connect services or
 authorize external actions. Use only those relevant to your task. Current user
