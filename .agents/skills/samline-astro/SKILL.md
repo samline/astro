@@ -119,7 +119,8 @@ A newer generator executable does not replace previously copied source.
 Update English component/integration docs when the API changes. A complete
 example includes real imports, available dictionary keys, prerequisites and
 expected behavior. For UI changes, run the rendered-result checklist in
-frontend-conventions.md and the advisory `check:design` scan. Run the project's formatter and relevant checks/build;
-record actual evidence and limits in .agents. Report changes, evidence and relevant limits; a review verdict covers only what it examined (fidelity is not editorial quality). Keep unrelated preferences and maintenance notes out of the delivery. Preserve original and third-party
+frontend-conventions.md and the advisory `check:design` scan; after editing .agents, run the advisory `check:agents` scan. Run the project's formatter and relevant checks/build;
+put evidence in the change description or the ignored .local/ directory, and
+update .agents only with the resulting current rule or open limit (see ".agents/README.md → Where a correction goes"). Report changes, evidence and relevant limits; a review verdict covers only what it examined (fidelity is not editorial quality). Keep unrelated preferences and maintenance notes out of the delivery. Preserve original and third-party
 license notices when distributing source. Skills do not authorize deployment,
 publication or external communications.

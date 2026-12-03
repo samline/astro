@@ -120,6 +120,33 @@ Follow existing tokens, complete utility names and responsive variants. Use rem
 for authored CSS lengths and unitless zero; preserve native asset dimensions and
 library-required numeric values. Keep focus visible and respect reduced motion.
 Document a token change when it also requires a concrete head theme-color value.
+Do not name authored state or component classes after Tailwind utilities: a
+`collapse`, `hidden`, `block` or `sticky` class also applies the utility's CSS.
+Prefix such classes or use data attributes for state.
+
+Keep each contact point and external destination (phone, WhatsApp, email, app
+stores, social profiles) in one typed config module or the API that owns it, and
+derive visible text, tel:/mailto: and share links from it. Locale-independent
+values (numbers, URLs) live in config; their translatable labels stay in
+dictionaries. When sources disagree (the API, the env file and
+the live site), record the conflict and ask which one is authoritative.
+
+Third-party embeds (forms, chat, maps) own their transport and markup. Register
+their ready callbacks before loading the SDK, use the vendor's documented field
+API and its exact field names, even misspelled ones, and do not claim CSS control
+over a cross-origin iframe: style it through the vendor's editor or a compatible
+embed mode. Never rebuild a vendor's submission path only to restyle it.
+
+Fonts are declared in src/config/fonts.ts through Astro's Fonts API and resolve
+from the installed package without network access. Astro measures the first upright
+file to generate a fallback with matching metrics, so keep the site's main subset
+first. To change the typeface, replace the package, file names, unicode ranges and
+family name there. If `--font-inter` is renamed, change it in fonts.ts, Main and
+tailwind.css together. The font styles are inline, so a strict Content Security
+Policy must allow them.
+Do not import font CSS separately. Fonts are not preloaded by default: the matched
+fallback already prevents the shift and a preload competes with the CSS for the
+first paint. Add one only after measuring a benefit on the real page.
 
 ## Verify the rendered result
 

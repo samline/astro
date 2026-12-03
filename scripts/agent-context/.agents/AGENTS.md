@@ -88,7 +88,7 @@ Tailwind configuration and tokens live in src/styles/tailwind.css; global base
 rules live in global.css. Use complete utility names and light:/dark: variants.
 Keep theme-color aligned with the primary accent. Use rem for authored CSS lengths
 and unitless zero, preserving intrinsic and library-required numeric dimensions.
-Fonts are local Fontsource imports. Preserve focus indicators and reduced motion.
+Fonts are local files declared in src/config/fonts.ts. Preserve focus indicators and reduced motion.
 
 Keep ldrs in PageLoader so animations can be swapped easily. Keep its animation
 import, registration, and tag together. Consent defers SDK and CSS by interaction;
@@ -103,6 +103,19 @@ Keep memory limited to current project contracts and applicable technical
 constraints. Remove completed tasks and superseded rules. Do not store personal
 attribution, conversations, session summaries or test-run ledgers. Report checks
 in change descriptions; retain required legal attribution and license notices.
+Follow ".agents/README.md → Where a correction goes" when recording a decision,
+and reconcile memory at each milestone; `check:agents` flags drift.
+
+Patch an installed dependency only to unblock a confirmed defect: use `pnpm patch`
+or `bun patch` (patch-package under npm), commit the patch file, scope the patch to the smallest change, name the upstream
+issue and patched version in a todo, and remove the patch when a release fixes it.
+Never edit node_modules in place or keep a patch after updating past the fix.
+
+For upstream findings about an installed package, keep a private note in
+.local/upstream/<package>.md: installed version, sanitized reproduction, expected
+and actual behavior, whether it is a defect or a local preference, and the issue
+link and state once one exists. Check current releases and existing issues first;
+publish only when authorized.
 
 Reference documentation: https://docs.astro.build
 
@@ -183,7 +196,7 @@ credentials private, pagination bounded, stable IDs and publication/locale
 mapping explicit. Missing configuration and fetch/schema errors must not become
 fake successful empty collections.
 
-Use checks appropriate to the change and record actual results and limitations.
+Use checks appropriate to the change and report actual results and limitations.
 Browser evidence is needed for relevant UI/lifecycle behavior; documentation-only
 edits need formatting/link review. Mock providers and local builds do not prove
 remote delivery or deployment. A package version is not publication evidence.

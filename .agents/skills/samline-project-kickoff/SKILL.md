@@ -122,7 +122,9 @@ write chat histories, session diaries or test-run ledgers into project memory.
 
 For upstream findings, identify the owner and installed version, check current
 source and duplicate issues when accessible, and distinguish defects from local
-preferences. Prepare a reproducible report; post it only when authorized. This
+preferences. Prepare a reproducible report in .local/upstream/<package>.md
+(installed version, sanitized reproduction, expected and actual behavior, defect
+or preference, issue link and state); post it only when authorized. This
 skill grants no permission to publish issues, push, deploy or read secrets.
 
 Finish with actual setup choices, evidence links, coverage and access limits,

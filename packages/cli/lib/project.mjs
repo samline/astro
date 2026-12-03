@@ -124,6 +124,7 @@ export const projectManifest = (
       check: `${astro} check`,
       'check:i18n': `${bun ? 'bun' : 'node'} scripts/check-i18n.mjs`,
       'check:design': `${bun ? 'bun' : 'node'} scripts/check-design.mjs`,
+      'check:agents': `${bun ? 'bun' : 'node'} scripts/check-agents.mjs`,
       format: `${prettier} . --write`,
       'format:check': `${prettier} . --check`,
       verify: `${tools.runner} run format:check && ${buildCommand(tools)}`

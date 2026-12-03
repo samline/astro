@@ -76,6 +76,14 @@ for (const pnpm of [true, false]) {
       assert.equal(vercel.bunVersion, bun ? '1.x' : undefined)
       assert.equal(pkg.engines.bun, bun ? '>=1.3.14' : undefined)
       assert.equal(pkg.scripts['kit:pack'], undefined)
+      await readFile(path.join(destination, 'src/config/fonts.ts'))
+      for (const check of ['design', 'agents']) {
+        assert.equal(
+          pkg.scripts[`check:${check}`],
+          `${bun ? 'bun' : 'node'} scripts/check-${check}.mjs`
+        )
+        await readFile(path.join(destination, `scripts/check-${check}.mjs`))
+      }
       assert.ok(
         (await readFile(path.join(destination, 'README.md'), 'utf8')).includes(
           `${runner} run dev`

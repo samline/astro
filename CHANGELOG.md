@@ -11,6 +11,23 @@ All notable changes to `@samline/astro` are documented here. The format follows
 - Generated projects include the `prototype` and `learn-taste` skills from
   emilkowalski/skills (MIT), available for comparing UI variants and for
   turning a client's design corrections into `DESIGN.md` rules.
+- Add the advisory `check:agents` scan (root and generated projects) for dated
+  headings, evidence paths and oversized files in `.agents` memory, with reasoned
+  `agents-ignore` exceptions and an opt-in `--strict` mode.
+
+### Changed
+
+- The portable agent context says where each correction belongs (DESIGN.md,
+  component README, decisions, conventions, lessons or todos), keeps evidence out
+  of `.agents`, sets orientative line budgets and asks for reconciliation at each
+  milestone. The samline-astro finish step no longer asks to record evidence there.
+- The starter loads Inter through Astro's Fonts API (`src/config/fonts.ts`)
+  instead of Fontsource CSS imports. The fallback font matches Inter's metrics, so
+  text does not shift when the web font arrives. Builds still need no network.
+- Generated projects document the lifecycle of local dependency patches, a
+  private `.local/upstream/<package>.md` note for upstream findings, one source
+  for contact points and external destinations, third-party embed boundaries,
+  Tailwind utility names to avoid as state classes and how to change fonts.
 
 ## [7.31.0] - 2026-12-02
 

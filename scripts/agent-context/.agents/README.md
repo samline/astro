@@ -19,6 +19,30 @@ store conversations, personal attribution, session summaries, test-run logs,
 commit histories or temporary evidence. Report validation in change descriptions.
 Keep secrets and unrelated project context out of memory. Preserve legal notices.
 
+## Where a correction goes
+
+When the client or owner corrects or decides something, rewrite the rule where it
+belongs and delete the version it replaces; never append a dated entry beside it.
+
+- Visual taste and design corrections: DESIGN.md through the learn-taste skill.
+- Component behavior or API: the component README.
+- Architecture, rendering or data ownership: memory/decisions.md.
+- Project-wide conventions: AGENTS.md or memory/frontend-conventions.md.
+- A technical trap that cost real time and is not obvious from the code:
+  lessons.md, as a rule plus its reason, without dates or narrative.
+- Open work: todos.md, removed once done or abandoned.
+- Evidence (captures, measurements, logs, "verified at 320px"): the change
+  description or the ignored .local/ directory, never .agents.
+
+memory/project.md describes the current state, not how it was reached. Keep
+lessons.md near 120 lines, todos.md near 80 and each memory file under 500; past
+that, merge, move rules to their owner or delete what no longer applies. At each
+milestone (a delivered stage, a release, a design revision) reconcile .agents
+against the current source and remove superseded rules. Run `check:agents` for an
+advisory scan of dated headings, evidence paths and oversized files. Keep a
+deliberate case with `agents-ignore: <rule> <reason>` on the same or previous line
+(anywhere in the file for oversized-file); `--strict` makes findings fail.
+
 Developer documentation and memory are written in English. Component API docs
 belong beside the source at src/components/<Name>/README.md.
 

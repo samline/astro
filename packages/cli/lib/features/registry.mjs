@@ -129,6 +129,7 @@ export const coreFiles = [
   '.vscode',
   'scripts/check-i18n.mjs',
   'scripts/check-design.mjs',
+  'scripts/check-agents.mjs',
   'scripts/check-translations.mjs',
   'scripts/dictionary.mjs'
 ]
