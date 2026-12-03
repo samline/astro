@@ -36,6 +36,7 @@
   --color-state-warning: #ffbf00;
   --color-state-error: #f04134;
 
-  --font-primary: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-secondary: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  /* --font-inter comes from the Font component in the shared head. */
+  --font-primary: var(--font-inter, ui-sans-serif, system-ui, sans-serif);
+  --font-secondary: var(--font-inter, ui-sans-serif, system-ui, sans-serif);
 }

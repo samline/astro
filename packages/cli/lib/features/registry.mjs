@@ -108,6 +108,7 @@ export const coreFiles = [
   'src/pages/[...locale]/index.astro',
   'src/pages/robots.txt.ts',
   'src/config/seo.ts',
+  'src/config/fonts.ts',
   'src/config/routes.ts',
   'src/styles',
   'src/i18n/routes.ts',

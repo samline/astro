@@ -6,6 +6,7 @@ import vercel from '@astrojs/vercel'
 import tailwindcss from '@tailwindcss/vite'
 import { loadEnv } from 'vite'
 import { defaultLocale, locales } from './src/i18n/config.ts'
+import { fonts } from './src/config/fonts.ts'
 import { seoConfig, resolveIndexing } from './src/config/seo.ts'
 import { defaultTrackingEnabled } from './src/config/gtm.ts'
 
@@ -68,6 +69,8 @@ export default defineConfig({
   image: {
     layout: 'constrained'
   },
+
+  fonts,
 
   env: {
     schema: {

@@ -298,21 +298,25 @@ export const getStaticPaths = () => locales.map((locale) => ({
     assert.match(css, /data-theme[=\"']+dark/)
     assert.match(css, /data-theme[=\"']+light/)
     assert.ok(!css.includes('917px'))
-    assert.match(css, /@font-face/)
-    assert.match(css, /font-family:["']?Inter Variable["']?/)
-    assert.match(css, /font-weight:100 900/)
-    assert.match(css, /font-style:italic/)
-    assert.match(css, /font-display:swap/)
+    assert.match(home, /--font-inter:["']?Inter Variable/)
+    assert.match(css, /--font-primary:\s*var\(--font-inter,/)
+    assert.match(home, /font-weight:100 900/)
+    assert.match(home, /font-style:italic/)
+    assert.match(home, /font-display:swap/)
     assert.doesNotMatch(home + css, /fonts\.(?:googleapis|gstatic)\.com/)
-    const fontFiles = (await readdir(cssDirectory)).filter((file) =>
-      file.endsWith('.woff2')
+    const fontFile = home.match(/url\("?(\/_astro\/fonts\/[^")]+\.woff2)/)?.[1]
+    assert.ok(fontFile)
+    assert.deepEqual(
+      await readFile(path.join(cssDirectory, '..', fontFile)),
+      await readFile(
+        path.join(
+          root,
+          'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'
+        )
+      )
     )
-    assert.ok(
-      fontFiles.some((file) => file.includes('inter-latin-wght-normal'))
-    )
-    assert.ok(
-      fontFiles.some((file) => file.includes('inter-latin-wght-italic'))
-    )
+    // The latin upright file must size the fallback, not another subset.
+    assert.match(home, /src:local\("Arial"\)[^}]*size-adjust:107\./)
 
     assert.equal((home.match(/<main\b/g) || []).length, 1)
     assert.ok(home.includes('id="welcome"'))

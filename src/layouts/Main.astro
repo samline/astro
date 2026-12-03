@@ -8,6 +8,7 @@ import { themeConfig } from '@/config/theme'
 import GTMHead from '@/components/GTM/Head.astro'
 import GTMConsent from '@/components/GTM/Consent.astro'
 import { GTM_ENABLED, GTM_ID } from 'astro:env/server'
+import { Font } from 'astro:assets'
 import '@/styles/global.css'
 import DemoHeader from '@/sections/DemoHeader/index.astro'
 import DemoFooter from '@/sections/DemoFooter/index.astro'
@@ -40,6 +41,7 @@ const clientCopy = JSON.stringify({ locale, translations }).replace(
 >
   <head>
     <SEO {...seo} />
+    <Font cssVariable='--font-inter' />
     <meta name='color-scheme' content='light dark' />
     <meta name='theme-color' content='#3245ff' />
     <ThemeInit />

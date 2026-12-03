@@ -49,8 +49,8 @@ that development workflow is not a requirement for consumer projects.
 Use its utilities for composition and appearance, and keep component selectors
 with the component when a native control or scoped behavior needs them. Use rem
 for authored CSS lengths and preserve the project's responsive breakpoints,
-visible focus and reduced-motion behavior. Fonts come from local Fontsource
-imports.
+visible focus and reduced-motion behavior. Fonts are local files declared in
+`src/config/fonts.ts` through Astro's Fonts API.
 
 ## Put visible copy in dictionaries
 
