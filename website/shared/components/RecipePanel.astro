@@ -83,8 +83,34 @@ const { recipe } = Astro.props
     padding-block: var(--space-sm);
   }
   summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-control);
     cursor: pointer;
-    padding-block: 0.5rem;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* A chevron shows the summary opens and closes. */
+  summary::after {
+    content: '';
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 0.125rem solid currentColor;
+    border-bottom: 0.125rem solid currentColor;
+    rotate: 45deg;
+    translate: 0 -0.125rem;
+  }
+  details[open] > summary::after {
+    rotate: -135deg;
+    translate: 0 0.125rem;
   }
   pre {
     overflow-x: auto;

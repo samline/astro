@@ -4,7 +4,7 @@ export const recipes = [
     label: 'Create a project',
     title: 'Create a static project',
     description:
-      'Start with the core configuration and a simple homepage. Optional integrations are omitted until you choose to add them.',
+      'Press Copy and run the command below. Start with the core configuration and a simple homepage. Optional integrations are omitted until you choose to add them.',
     runFrom: 'The parent folder where you keep your projects.',
     requires:
       'Node 22.23.4 or newer, with your chosen package manager available. Use a new or empty folder named my-site.',
@@ -24,7 +24,7 @@ export const recipes = [
     label: 'Add Fields',
     title: 'Add form controls to an existing project',
     description:
-      'Add Astro components for native form controls, together with @samline/forms and @samline/formatter. You still create the form section and choose its submission handler.',
+      'Press Copy and run the command below. Add Astro components for native form controls, together with @samline/forms and @samline/formatter. You still create the form section and choose its submission handler.',
     runFrom:
       'Your generated project root: the folder containing package.json and astro.config.mjs.',
     requires:
@@ -44,7 +44,7 @@ export const recipes = [
     label: 'Add content',
     title: 'Add a local articles collection',
     description:
-      'Register a collection named articles with a schema and local sample data. This prepares content to query; you still build the article list and pages.',
+      'Press Copy and run the command below. Register a collection named articles with a schema and local sample data. This prepares content to query; you still build the article list and pages.',
     runFrom:
       'Your generated project root: the folder containing package.json and astro.config.mjs.',
     requires:
