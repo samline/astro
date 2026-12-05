@@ -22,7 +22,7 @@
     "check:identity": "bun scripts/check-identity.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "axe-core": "^4.14.1",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
