@@ -15,7 +15,7 @@
     "format:check": "bun --bun ./node_modules/prettier/bin/prettier.cjs . --check",
     "test": "bun run --cwd .. kit:prepare && bun test tests",
     "test:browser": "bun --bun ./node_modules/@playwright/test/cli.js test",
-    "verify": "bun run check && bun run format:check && bun run test && bun run build && bun run check:identity && bun run test:browser",
+    "verify": "bun run check && bun run format:check && bun run test && bun run build && bun run check:identity && bun run test:browser && bun run check:release",
     "postinstall": "bun scripts/assets.mjs",
     "check:release": "bun run check:identity && node scripts/check-release.mjs",
     "check:design": "node scripts/check-design.mjs",

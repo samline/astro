@@ -9,7 +9,7 @@ Apply these rules in every @samline repository. The repository's own `AGENTS.md`
 
 ## Before changing code
 
-0. Use the `codebase-memory` skill (`.agents/skills/codebase-memory`) for structural exploration whenever `codebase-memory-mcp` is installed; read source only for gaps.
+0. Always use the `codebase-memory` skill (`.agents/skills/codebase-memory`) for structural exploration. If `codebase-memory-mcp` is not installed, install it following that skill (official CLI), index the project and use it; read source only for gaps or when the install is blocked.
 1. Read the package README, `AGENTS.md`, tests and `CHANGELOG.md`.
 2. Check whether a sibling package already solves the problem (registry: `repos.json` in the hub, or the list in this skill's description).
 3. Reuse primitives instead of re-implementing them: `@samline/internal` (auto-init, `data-*` readers, `resolveElements`, `isBrowser`, reduced motion), `@samline/is-visible` (IntersectionObserver pool), `@samline/debounce` (timing). Install the published versions from npm (`pnpm add -D @samline/<primitive>`); never link, alias or import a local checkout of a sibling repository. To use an unreleased change, the primitive is released first. `tsup.config.ts` bundles them with `noExternal: [/^@samline\//]` and `dts: { resolve: noExternal }`.
@@ -32,6 +32,7 @@ Apply these rules in every @samline repository. The repository's own `AGENTS.md`
 
 - Unit tests in `test/` (Vitest + jsdom), thresholds 90/95/95/95.
 - Browser tests in `tests/e2e/` against `dist/` in Chromium, Firefox and WebKit; copyable site examples run in `tests/e2e/examples.spec.ts`.
+- `@playwright/test` is pinned to the family's exact version in every `package.json`, nested apps included; never a range or another version. Install browsers with the repository's own Playwright (`pnpm exec playwright install <browsers>`) so they match it. The version changes only in the template, then sync.
 - `bun run check` must pass before you say a change is done. Report failures with their output.
 
 ## Docs
@@ -43,6 +44,12 @@ Apply these rules in every @samline repository. The repository's own `AGENTS.md`
 ## Website
 
 - Live examples with state the visitor can change offer Reset: previews start through `preview('<id>', root => cleanup)` from `shared/lib/preview.ts` (`forget(key)` clears stored state). Examples with nothing to undo skip it.
+- The Try it bar (`shared/components/TryBar.astro`) is under every live example, on Home, Examples and guides. Add one to four buttons when the visitor must type, choose, scroll or know something before the example shows its point: `preview('<id>', setup, { 'No results': root => fill(root, 'input', 'zzz') })`. Each starts from a fresh example and names the case, not the gesture. A button that only drives the demonstration carries `data-try` and moves to the bar. Copied files never include the bar. Ticker uses playback controls instead.
+- Buttons in examples look like the shared `Button`; Reset is always `variant="secondary"` with no `context`. A drawer or dialog keeps its close button in its own row, outside the part that scrolls. An example changes something on the page that the visitor can see.
+- `TryBar`, `PackagePreview`, `DemoStudio`, `DemoPanel`, `DemoFooter` and `shared/lib/preview.ts` are identical in every package: change them in the template (package-landing-docs) and copy them.
+- Preview layout: examples fill the stage width (no `max-width` on an example root); an example root and its forms are grids with a gap so buttons never touch fields; inline rows give the field `flex: 1; min-width: 0` and the button `flex: none; white-space: nowrap`; icon + label buttons are `inline-flex` with a gap (the site resets `svg` to block). Check desktop widths, not only mobile.
+- Example content (names, titles, sample text) is in English like the rest of the site. Use another language only when the example needs it: accents for folding or sorting, a language's plural rules, transliteration of another script, an accented name for initials or slugs.
+- Copy buttons follow `shared/components/CopyButton.astro`: on success the label is replaced by "Copied" for two seconds and then restored, and a polite live region announces it; the two labels never show side by side and the button keeps its width. A package attribute that only sets a state (such as `data-<name>-copy-state`) swaps the label with CSS: the label in a `<span>`, "Copied" in `::after`, both in one grid cell, toggled with `visibility`.
 - Icons and arrows are SVG (`shared/components/Icon.astro`, `shared/lib/close-icon.ts`, inline SVG in copyable code), never Unicode glyphs such as `↗ ↓ × ✓`.
 
 ## Repository hygiene
@@ -50,6 +57,14 @@ Apply these rules in every @samline repository. The repository's own `AGENTS.md`
 - The repository is public: no dated reports, audit write-ups, handoff notes, transcripts, client names or private paths. Private notes go in the ignored `.local/`.
 - `AGENTS.md` keeps durable rules and their reasons, not validation logs or release diaries.
 - Work skills in `.agents/skills/` come from `npx autoskills -y -a universal` and are tracked with `skills-lock.json`; delete the `bun` skill after a refresh (it contradicts pnpm installs) and never edit upstream skill files. `modern-web-guidance` (GoogleChrome) is tracked too: search it before HTML, CSS or client-side JavaScript changes.
+
+## Motion and UI craft skills
+
+- `.agents/skills/` also carries a pinned subset of emilkowalski/skills (MIT): emil-design-eng, animate, review-animations, animation-performance, choreograph, find-animation-opportunities, remove-animations, break-ui and fix-layout-shift, plus gestures and apple-design in gesture packages and mobile-native where listed. Never edit them; these rules win over their contents.
+- Take their principles (curves, durations, properties, interruption), not their React, Motion or Tailwind APIs: vanilla JS and CSS, zero runtime dependencies, no animation library.
+- `remove-animations` audits sites and examples, not whether a package's API should exist. Its rule against hidden start states applies everywhere: content stays visible without JavaScript.
+- `fix-layout-shift` runs with the repository's own Playwright (installed with pnpm). Never `npm i -D playwright-core` or `npx playwright-core install`; without ffmpeg, skip the video and install nothing.
+- `modern-web-guidance` covers the platform, these skills cover motion and craft. On conflict, compatibility and accessibility (`prefers-reduced-motion`) win.
 
 ## Releases
 
