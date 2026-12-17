@@ -4,6 +4,14 @@ All notable changes to `@samline/astro` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Generated projects pin Vite 8.4.4. Astro 7.5 requires Vite ^8.4.2, so new
+  projects installed a second Vite next to the pinned 8.4.0 and `astro check`
+  failed on the Tailwind plugin in `astro.config.mjs`.
+
 ## [7.32.0] - 2026-12-03
 
 ### Added
