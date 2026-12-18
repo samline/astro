@@ -198,8 +198,8 @@ importers:
         specifier: ^3.7.7
         version: 3.7.7
       '@samline/drawer':
-        specifier: 6.1.0
-        version: 6.1.0
+        specifier: 6.1.2
+        version: 6.1.2
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -235,11 +235,11 @@ importers:
         specifier: ^2.6.2
         version: 2.6.2
       '@samline/drawer':
-        specifier: 6.1.0
-        version: 6.1.0
+        specifier: 6.1.2
+        version: 6.1.2
       '@samline/ticker':
-        specifier: 4.0.0
-        version: 4.0.0
+        specifier: 4.0.1
+        version: 4.0.1
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1039,12 +1039,12 @@ packages:
   '@rolldown/pluginutils@1.0.1':
     resolution: {integrity: sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==}
 
-  '@samline/drawer@6.1.0':
-    resolution: {integrity: sha512-qxeuEaMGfVjLrvDtFtCCEocGdvE8UsUsDiWvg71c1BFXe+MnCuxxglt2SYodaJnt5ixNFzx9uJxEY5lbAQlLiA==}
+  '@samline/drawer@6.1.2':
+    resolution: {integrity: sha512-g7jXJGybVxKkPvfw+GTE+kTsTVEBNPqZ9xyBsJLaUTLFO/lppNyYO7gjk8TqQ/fgMbNPyuTb2T5VFGboQD9eJQ==}
     engines: {node: '>=20'}
 
-  '@samline/ticker@4.0.0':
-    resolution: {integrity: sha512-pZrHvFviiJ56N68rTYJhbKCdwtjlhJYOpAQ9ZjKoI8bJvqmt7skG+6MXzt+UrBhuOsJgpHBzSGRHTn6NipvVAg==}
+  '@samline/ticker@4.0.1':
+    resolution: {integrity: sha512-g7Gf823m9sOaUzJ5N8+QPDrKB0ad92kHDO7GoCb6L8eDQS6lMVxzaAQHbCyrWI/LSyMI1Vi1g0srOOMocSxzSA==}
     engines: {node: '>=20'}
 
   '@shikijs/core@4.6.0':
@@ -2835,7 +2835,7 @@ snapshots:
 
   '@astrojs/markdown-satteri@0.4.10':
     dependencies:
-      '@astrojs/internal-helpers': 0.13.2
+      '@astrojs/internal-helpers': 0.13.3
       '@astrojs/prism': 4.1.2
       github-slugger: 2.0.0
       satteri: 0.11.7
@@ -3300,9 +3300,9 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.1': {}
 
-  '@samline/drawer@6.1.0': {}
+  '@samline/drawer@6.1.2': {}
 
-  '@samline/ticker@4.0.0': {}
+  '@samline/ticker@4.0.1': {}
 
   '@shikijs/core@4.6.0':
     dependencies:

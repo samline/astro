@@ -14,8 +14,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "@resvg/resvg-js": "^2.6.2",
-    "@samline/drawer": "6.1.0",
-    "@samline/ticker": "4.0.0",
+    "@samline/drawer": "6.1.2",
+    "@samline/ticker": "4.0.1",
     "@tailwindcss/vite": "4.3.5",
     "astro": "^7.4.14",
     "tailwindcss": "4.3.5"
