@@ -12,6 +12,9 @@ export const samlineSkillNames = [
   'samline-motion',
   'samline-i18n',
   'samline-qa',
+  'samline-visual-qa',
+  'samline-palette',
+  'samline-design-spec',
   'samline-debugging'
 ]
 

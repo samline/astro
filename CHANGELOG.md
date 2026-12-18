@@ -4,6 +4,20 @@ All notable changes to `@samline/astro` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Generated projects include three more `@samline/skills` skills:
+  `samline-visual-qa` (finds misaligned icons, uneven option groups, clipped
+  labels and page overflow), `samline-palette` (balanced, readable accent colors)
+  and `samline-design-spec` (design and document a site before building it).
+
+### Changed
+
+- Update `@samline/skills` to 0.5.0. `samline-components` now explains how to
+  build every page block with `Section` and `Box`.
+
 ## [7.32.0] - 2026-12-03
 
 ### Added

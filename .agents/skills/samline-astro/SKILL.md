@@ -155,8 +155,8 @@ or mocked tests.
   `view-transitions` skill.
 
 Generic rules for every stack live in @samline/skills (`samline-frontend`,
-`samline-components`, `samline-motion`, `samline-i18n`, `samline-qa`); this skill
-only adds what is specific to Astro and this starter. Where a generic skill differs
+`samline-components`, `samline-motion`, `samline-i18n`, `samline-qa`,
+`samline-visual-qa`, `samline-palette`, `samline-design-spec`); this skill only adds what is specific to Astro and this starter. Where a generic skill differs
 from the project's `.agents` memory, DESIGN.md or this skill, the project and
 this skill win.
 

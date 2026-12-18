@@ -235,8 +235,8 @@ importers:
         specifier: 1.11.3
         version: 1.11.3
       '@samline/skills':
-        specifier: 0.4.1
-        version: 0.4.1
+        specifier: 0.5.0
+        version: 0.5.0
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1))
@@ -1205,8 +1205,8 @@ packages:
       '@samline/formatter':
         optional: true
 
-  '@samline/skills@0.4.1':
-    resolution: {integrity: sha512-YkPw5/VC60BjD+mBRjSiAZwGrrF3PWs5GrDVFXpcbbqPezGOUQjS15hKNk5H98/tI2iHJedrMmwhroIDE5kKzg==}
+  '@samline/skills@0.5.0':
+    resolution: {integrity: sha512-Kuy41ICQuaHf6e8kZy8OmyMw70towf0xFDaGlP2stzfamDSiGw/wH3BwMDxh/qMv06ajctAoH4hEWnfXgpzYeg==}
     engines: {node: '>=20.12'}
     hasBin: true
 
@@ -3662,7 +3662,7 @@ snapshots:
     optionalDependencies:
       '@samline/formatter': 3.3.3
 
-  '@samline/skills@0.4.1': {}
+  '@samline/skills@0.5.0': {}
 
   '@shikijs/core@4.6.0':
     dependencies:
