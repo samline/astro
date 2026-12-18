@@ -44,7 +44,7 @@
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@samline/formatter": "latest",
     "@samline/forms": "latest",
-    "astro": "^7.4.14",
+    "astro": "^7.5.0",
     "better-auth": "^1.7.29",
     "ldrs": "^1.1.9",
     "nodemailer": "^10.6.2",
