@@ -1,0 +1,46 @@
+# Adapted by hand from package-landing-docs (family/templates/package): astro is a starter, not synced.
+# Version updates once a month, grouped, after a 7-day cooldown (security updates skip the cooldown).
+# packages/cli/template is scaffolded into new projects and is updated by hand with each release.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+      exclude: ['@samline/*']
+    groups:
+      samline:
+        patterns: ['@samline/*']
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+        exclude-patterns: ['@samline/*']
+
+  - package-ecosystem: npm
+    directory: /website
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+      exclude: ['@samline/*']
+    ignore:
+      # Pinned family-wide by the template (one Playwright version and one set of browsers).
+      - dependency-name: '@playwright/test'
+    groups:
+      samline:
+        patterns: ['@samline/*']
+      website:
+        update-types: [minor, patch]
+        exclude-patterns: ['@samline/*']

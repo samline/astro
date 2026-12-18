@@ -1,0 +1,19 @@
+# Adapted by hand from package-landing-docs (family/templates/package): astro is a starter, not synced.
+# The maintainer owns everything; these paths run code, ship to users' projects or steer agents,
+# so outside changes to them get the closest review.
+*                            @samline
+/.github/                    @samline
+/package.json                @samline
+/pnpm-lock.yaml              @samline
+/pnpm-workspace.yaml         @samline
+/scripts/                    @samline
+/packages/cli/               @samline
+/website/package.json        @samline
+/website/pnpm-lock.yaml      @samline
+/website/pnpm-workspace.yaml @samline
+/website/scripts/            @samline
+/AGENTS.md                   @samline
+/CLAUDE.md                   @samline
+/.agents/                    @samline
+/.claude/                    @samline
+/.codex/                     @samline
