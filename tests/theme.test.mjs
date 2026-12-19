@@ -8,7 +8,7 @@ const source = await readFile(
   new URL('../src/components/Theme/Init.astro', import.meta.url),
   'utf8'
 )
-const script = source.match(/<script[^>]*>([\s\S]*?)<\/script>/)[1]
+const script = source.match(/<script[^>]*>([\s\S]*?)<\/script\s*>/i)[1]
 
 class Events {
   listeners = new Map()

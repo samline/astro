@@ -467,7 +467,10 @@ export const getStaticPaths = () => locales.map((locale) => ({
       'utf8'
     )
     assert.ok(sitemap.includes('hreflang="es-mx"'))
-    assert.ok(sitemap.includes('https://i18n.example/es-mx'))
+    assert.match(
+      sitemap,
+      /<loc>https:\/\/i18n\.example\/es-mx(?:\/[^<]*)?<\/loc>/
+    )
     assert.ok(!sitemap.includes('/404'))
   }
 )

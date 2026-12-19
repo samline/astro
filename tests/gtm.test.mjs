@@ -27,7 +27,7 @@ const source = await readFile(
   path.join(root, 'src/components/GTM/Head.astro'),
   'utf8'
 )
-const script = source.match(/<script\b[^>]*>([\s\S]*?)<\/script>/)[1]
+const script = source.match(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/i)[1]
 
 const runtime = (mode = 'basic') => {
   const listeners = new Map()
@@ -334,7 +334,7 @@ test(
       path.join(fixture, '.vercel/output/static/index.html'),
       'utf8'
     )
-    assert.ok(!home.includes('googletagmanager.com'))
+    assert.doesNotMatch(home, /googletagmanager\.com/i)
     assert.ok(!home.includes('data-gtm-consent'))
     assert.ok(!home.includes('data-cookie-preferences'))
     build({ GTM_ID: 'GTM-TEST12345', GTM_ENABLED: 'true' })

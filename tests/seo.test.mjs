@@ -359,7 +359,7 @@ export const getStaticPaths = () => ['es-mx', 'es-es'].map(locale => ({params:{l
       'User-agent: *\nAllow: /\n\nSitemap: https://seo.example/sitemap-index.xml\n'
     )
     const sitemap = await output('sitemap-0.xml')
-    assert.ok(sitemap.includes('https://seo.example/es-mx/about'))
+    assert.match(sitemap, /<loc>https:\/\/seo\.example\/es-mx\/about\/?<\/loc>/)
     for (const name of ['/private', '/404', '/robots.txt'])
       assert.ok(!sitemap.includes(name), name)
     for (const file of [

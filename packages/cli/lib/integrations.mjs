@@ -228,7 +228,10 @@ export const addIntegrations = async ({
     const layout = await readCurrent('src/layouts/Main.astro')
     const markup = layout
       .replace(/^---\r?\n[\s\S]*?\r?\n---/, '')
-      .replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+      .replace(
+        /<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
+        ' '
+      )
     const slots = markup.match(/<slot\b[^>]*>/g) ?? []
     for (const name of ['header', 'footer'])
       if (
