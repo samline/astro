@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { lastCopied, recordClipboard } from './clipboard'
 import { readFile, readdir } from 'node:fs/promises'
 import { project } from '../shared/lib/project.mjs'
 import { recipes } from '../shared/i18n/translations/en/recipes'
@@ -109,7 +110,7 @@ test('the same installer recipes appear on Home, Examples and Docs with exact co
   page,
   context
 }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await recordClipboard(page)
   for (const path of ['./', 'docs/guides/examples/']) {
     await page.goto(path)
     const explorer = page.locator('.playground').first()
@@ -120,9 +121,7 @@ test('the same installer recipes appear on Home, Examples and Docs with exact co
       const source = await frame.locator('code').textContent()
       expect(source).toContain('npx @samline/astro')
       await frame.getByRole('button').click()
-      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-        source
-      )
+      expect(await lastCopied(page)).toBe(source)
       await expect(frame.getByRole('button')).toContainText('Copied!')
     }
   }
@@ -131,7 +130,7 @@ test('gallery recipes explain location, outcome and next steps without copying a
   page,
   context
 }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await recordClipboard(page)
   await page.goto('examples/')
   for (const recipe of recipes) {
     const section = page.locator(`#${recipe.id}`)
@@ -142,9 +141,7 @@ test('gallery recipes explain location, outcome and next steps without copying a
     const frame = section.locator('[data-copy-source]:visible')
     await expect(frame).toHaveCount(1)
     await frame.getByRole('button').click()
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      recipe.command
-    )
+    expect(await lastCopied(page)).toBe(recipe.command)
     await section.getByText(demoCopy.generated, { exact: true }).click()
     await expect(
       section.getByRole('group', {

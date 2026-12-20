@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { lastCopied, recordClipboard } from './clipboard'
 import sections from '../landing/src/i18n/translations/en/sections'
 import { readFile } from 'node:fs/promises'
 
@@ -21,7 +22,7 @@ test('kickoff guide copies the canonical prompt and serves standalone downloads'
   context,
   request
 }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await recordClipboard(page)
   await page.goto('docs/guides/agent-workflows/')
   const source = await readFile(
     new URL(
@@ -33,7 +34,7 @@ test('kickoff guide copies the canonical prompt and serves standalone downloads'
   const copy = page.getByRole('button', { name: 'Copy project kickoff prompt' })
   await copy.click()
   await expect
-    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .poll(() => lastCopied(page))
     .toBe(source.split('\n---\n')[1].trim() + '\n')
   for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 })

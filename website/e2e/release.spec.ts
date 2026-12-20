@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { lastCopied, recordClipboard } from './clipboard'
 import sections from '../landing/src/i18n/translations/en/sections'
 import { managers, tasks } from '../shared/i18n/translations/en/tooling'
 
@@ -48,7 +49,7 @@ test('project command tabs switch and copy the exact selected command', async ({
   page,
   context
 }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await recordClipboard(page)
   await page.goto('docs/getting-started/')
   for (const [group, task] of [
     ['docs-run-tools', 'run'],
@@ -62,9 +63,7 @@ test('project command tabs switch and copy the exact selected command', async ({
         tasks[task].commands[index]
       )
       await panel.getByRole('button').click()
-      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-        tasks[task].commands[index]
-      )
+      expect(await lastCopied(page)).toBe(tasks[task].commands[index])
     }
   }
   await page.goto('docs/guides/integrations/')

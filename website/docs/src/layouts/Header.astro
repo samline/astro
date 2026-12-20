@@ -49,6 +49,7 @@ const repository = manifest.repository.url
 </package-site-docs-header>
 
 <script>
+  import { watchKeyboard } from '../../../shared/lib/watch-keyboard'
   import { mountElements } from '../../../shared/lib/mount-elements'
 
   mountElements('package-site-docs-header', (element) => {
@@ -59,7 +60,9 @@ const repository = manifest.repository.url
       )
     )
     observer.observe(element)
+    const stop = watchKeyboard(element)
     return () => {
+      stop?.()
       observer.disconnect()
     }
   })

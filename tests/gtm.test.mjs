@@ -27,7 +27,9 @@ const source = await readFile(
   path.join(root, 'src/components/GTM/Head.astro'),
   'utf8'
 )
-const script = source.match(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/i)[1]
+const script = source.match(
+  /<script\b[^>]*>([\s\S]*?)<\/script(?:[\s/][^>]*)?>/i
+)[1]
 
 const runtime = (mode = 'basic') => {
   const listeners = new Map()

@@ -36,7 +36,9 @@ test('maintained integrations use functions without classes or this', async () =
     const source = await readFile(path, 'utf8')
     const scripts = path.pathname.endsWith('.astro')
       ? [
-          ...source.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script\s*>/gi)
+          ...source.matchAll(
+            /<script(?:\s[^>]*)?>([\s\S]*?)<\/script(?:[\s/][^>]*)?>/gi
+          )
         ].map((match) => match[1])
       : [source]
     for (const script of scripts) {

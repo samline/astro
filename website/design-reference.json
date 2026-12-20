@@ -132,7 +132,7 @@
     {
       "path": "landing/src/layouts/Main.astro",
       "sourcePath": "landing/src/layouts/Main.astro",
-      "styleSha256": "906020f364f91247aa2dadf6cb69892be294c458cb20935673072e5fcd55b5d2",
+      "styleSha256": "e7c4c7f4a75f12d658f2ab6c855cf0778638cc16515a872f207f3dae2103e306",
       "upstreamStyleSha256": "012323f3831cfcaddf4656ea9b7b4fc64916f55cd54e8421c7124446ce97bba0",
       "adaptation": "Respect the human-confirmed removal of SkipLink; retain the main landmark and native focus controls."
     },
