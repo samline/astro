@@ -21,6 +21,19 @@ export function watchKeyboard(header: HTMLElement) {
       if (event.key !== 'Tab') return
       const previous = document.activeElement
       cancelAnimationFrame(frame)
+      // WebKit can finish its own focus scroll a frame after focusin.
+      // Recheck the same control once, including a completely hidden field.
+      const expose = (next: Element) => {
+        if (next !== document.activeElement || !next.isConnected) return
+        const rect = next.getBoundingClientRect()
+        const edge = header.getBoundingClientRect().bottom
+        if (
+          rect.height > 0 &&
+          rect.top < edge &&
+          rect.height + edge + 12 < viewport.height
+        )
+          window.scrollBy({ top: rect.top - edge - 12, behavior: 'instant' })
+      }
       frame = requestAnimationFrame(() => {
         const next = document.activeElement
         if (
@@ -30,14 +43,8 @@ export function watchKeyboard(header: HTMLElement) {
         )
           return
         if (next.closest('dialog,[role="dialog"]')) return
-        const rect = next.getBoundingClientRect()
-        const edge = header.getBoundingClientRect().bottom
-        if (
-          rect.top < edge &&
-          rect.bottom > 0 &&
-          rect.height + edge + 12 < viewport.height
-        )
-          window.scrollBy({ top: rect.top - edge - 12, behavior: 'instant' })
+        expose(next)
+        frame = requestAnimationFrame(() => expose(next))
       })
     },
     { signal }
