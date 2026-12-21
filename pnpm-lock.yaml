@@ -199,10 +199,10 @@ importers:
         version: 7.3.1
       '@samline/formatter':
         specifier: latest
-        version: 3.3.3
+        version: 3.3.4
       '@samline/forms':
         specifier: latest
-        version: 4.1.1(@samline/formatter@3.3.3)
+        version: 4.2.0(@samline/formatter@3.3.4)
       astro:
         specifier: ^7.5.0
         version: 7.5.2(@types/node@26.6.12)(@vercel/functions@3.13.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1151,12 +1151,12 @@ packages:
       rollup:
         optional: true
 
-  '@samline/formatter@3.3.3':
-    resolution: {integrity: sha512-nYythC0lJsDd6w1kznyPc2vwM3MG6Xg+J4Fx5fCy50kiu9BfsTb+Ex4cBeevJOZczYKbHHCIzsYMb3k2Ay5EbQ==}
+  '@samline/formatter@3.3.4':
+    resolution: {integrity: sha512-6NzuvYSdJSMdfzqvAo2csS7PGM2fCiE0ln3lhjLG8CnH+ySmb1XYH6cOcmhY69I4f0lcjztNYHwbJ49/6wDqqg==}
     engines: {node: '>=20'}
 
-  '@samline/forms@4.1.1':
-    resolution: {integrity: sha512-LTB5Temj6RBQTy5vYjJUJ0cs7Zz6NRueLLDbSKNKaNDQB6kzO6J47zYjlWPSklmxjCaLyJYm+69prKEuCMDWyA==}
+  '@samline/forms@4.2.0':
+    resolution: {integrity: sha512-PXXlGTmuXVhKlyQTUXSwzjnHf7MVPEPYI12YAVydgREln1Y2jT3lne0dklk5mFQIhqTZY+NrkVoepZMFqI3xhw==}
     engines: {node: '>=20'}
     peerDependencies:
       '@samline/formatter': ^2.1.0 || ^3.0.0
@@ -3617,13 +3617,13 @@ snapshots:
       estree-walker: 2.0.2
       picomatch: 4.0.7
 
-  '@samline/formatter@3.3.3':
+  '@samline/formatter@3.3.4':
     dependencies:
       libphonenumber-js: 1.13.15
 
-  '@samline/forms@4.1.1(@samline/formatter@3.3.3)':
+  '@samline/forms@4.2.0(@samline/formatter@3.3.4)':
     optionalDependencies:
-      '@samline/formatter': 3.3.3
+      '@samline/formatter': 3.3.4
 
   '@samline/skills@0.5.0': {}
 

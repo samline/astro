@@ -18,9 +18,9 @@ minimumReleaseAgeExclude:
   - astro@7.4.4 || 7.4.14
   - '@astrojs/check@0.9.12'
   - '@astrojs/language-server@2.17.3'
-  - '@samline/forms@4.1.0'
+  - '@samline/forms@4.2.0'
   - '@samline/skills@0.5.0'
-  - '@samline/formatter@3.3.2'
+  - '@samline/formatter@3.3.4'
   - '@astrojs/internal-helpers@0.13.3'
   - '@astrojs/runtime@0.1.3'
   - '@astrojs/sitemap@3.7.7'

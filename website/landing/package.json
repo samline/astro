@@ -15,7 +15,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@resvg/resvg-js": "^2.6.2",
     "@samline/drawer": "6.1.4",
-    "@samline/ticker": "4.0.1",
+    "@samline/ticker": "4.0.2",
     "@tailwindcss/vite": "4.3.5",
     "astro": "^7.5.0",
     "tailwindcss": "4.3.5"

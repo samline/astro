@@ -240,8 +240,8 @@ importers:
         specifier: 6.1.4
         version: 6.1.4
       '@samline/ticker':
-        specifier: 4.0.1
-        version: 4.0.1
+        specifier: 4.0.2
+        version: 4.0.2
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.2(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1146,8 +1146,8 @@ packages:
     resolution: {integrity: sha512-5u7LthWsW3fSWABtn7x4t5mjxD5Pi7D8I4cO13f4R7VJQu6FKabgRr2Xm/qqK/kpWRanMPt9HYK+4XqqwLoK6g==}
     engines: {node: '>=20'}
 
-  '@samline/ticker@4.0.1':
-    resolution: {integrity: sha512-g7Gf823m9sOaUzJ5N8+QPDrKB0ad92kHDO7GoCb6L8eDQS6lMVxzaAQHbCyrWI/LSyMI1Vi1g0srOOMocSxzSA==}
+  '@samline/ticker@4.0.2':
+    resolution: {integrity: sha512-otkpGm7yGCeGY6WHIkanRDT0DHJQYnvWnytv4dVloXSQyxvOMmlbfj5Mdlj3jqpKJa/C+FRZujcTgWhio3OowA==}
     engines: {node: '>=20'}
 
   '@shikijs/core@4.6.0':
@@ -3496,7 +3496,7 @@ snapshots:
 
   '@samline/drawer@6.1.4': {}
 
-  '@samline/ticker@4.0.1': {}
+  '@samline/ticker@4.0.2': {}
 
   '@shikijs/core@4.6.0':
     dependencies:
