@@ -35,7 +35,7 @@ const panels = [
   items={panels}
 >
   {panels.map((item) => (
-    <TabPanel id={item.id} label={item.label}>
+    <TabPanel id={item.id} label={item.label} class="install-command">
       <CodeFrame
         label={controls.install.filename}
         text={item.code}
@@ -45,3 +45,13 @@ const panels = [
     </TabPanel>
   ))}
 </Tabs>
+
+<style>
+  /* Keep the first command in place while Tabs loads. Without scripts every
+     command still needs its own package-manager label. */
+  @media (scripting: enabled) {
+    :global(.install-command > .fallback-label) {
+      display: none;
+    }
+  }
+</style>
