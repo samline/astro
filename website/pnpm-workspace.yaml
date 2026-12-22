@@ -12,6 +12,7 @@ minimumReleaseAgeExclude:
 # Keep emnapi on its stable line: peers otherwise resolve 2.0.0 betas mixed
 # with 1.11, which breaks `astro check` (bridge.setLastError).
 overrides:
+  parse5: 8.1.1
   semver: 7.8.6
   css-what: 8.1.0
   '@emnapi/core': 1.11.3
