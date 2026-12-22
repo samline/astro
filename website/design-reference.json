@@ -1,13 +1,13 @@
 {
-  "repository": "https://github.com/samline/ticker",
-  "commit": "8a30c9ca8486953fdc2801f0ceff8b17d0cb5615",
-  "localSibling": "../ticker",
+  "repository": "https://github.com/samline/package-landing-docs",
+  "commit": "1c35664d8f9e9c08b32913eaaec7a8e8ae92457c",
+  "localSibling": "../../package-landing-docs",
   "templateRepository": "https://github.com/samline/package-landing-docs",
-  "rule": "Adapt data and real package runtime integrations. Preserve the source visual design unless the user requests a change. Consult Ticker before reconstructing a component.",
+  "rule": "Use package-landing-docs for shared design and behavior. Preserve package-specific content and runtime integrations.",
   "components": [
     {
       "path": "shared/components/Section.astro",
-      "sourcePath": "landing/src/components/Section.astro",
+      "sourcePath": "shared/components/Section.astro",
       "styleSha256": "a0bd2b67fd5e3fab71c8ec24e70367f6b11c985530d6ddfbd6eeff4bdbc1352e",
       "upstreamStyleSha256": "4279af31bf4eaed9a1c2ef414dab3e0fbfbb9389bcc3da889cc82204b80d5147"
     },
@@ -62,19 +62,19 @@
     },
     {
       "path": "shared/components/DemoStudio.astro",
-      "sourcePath": "landing/src/components/DemoStudio.astro",
+      "sourcePath": "shared/components/DemoStudio.astro",
       "styleSha256": "554bfdb9d49dcc4ded3fa886fca68e6e73b06f54cbe10c621169c51d6647b7dd",
       "upstreamStyleSha256": "554bfdb9d49dcc4ded3fa886fca68e6e73b06f54cbe10c621169c51d6647b7dd"
     },
     {
       "path": "shared/components/DemoPanel.astro",
-      "sourcePath": "landing/src/components/DemoPanel.astro",
+      "sourcePath": "shared/components/DemoPanel.astro",
       "styleSha256": "278844cf656fd5cde3a43766df7b9e7b98162067390fc277639d8506f9dac5cd",
       "upstreamStyleSha256": "278844cf656fd5cde3a43766df7b9e7b98162067390fc277639d8506f9dac5cd"
     },
     {
       "path": "shared/components/DemoFooter.astro",
-      "sourcePath": "landing/src/components/DemoFooter.astro",
+      "sourcePath": "shared/components/DemoFooter.astro",
       "styleSha256": "e0e4ee74d44f7a634730ce94c67b2a44114eee2383dcef11a94ce54d84fcf21c",
       "upstreamStyleSha256": "e0e4ee74d44f7a634730ce94c67b2a44114eee2383dcef11a94ce54d84fcf21c"
     },
@@ -278,7 +278,7 @@
     {
       "path": "shared/lib/mount-elements.ts",
       "sourcePath": "shared/lib/mount-elements.ts",
-      "styleSha256": "71504303b7c8328afa451f4aa46f2d5547f4e515e4f7281573ed6552bf710b9c",
+      "styleSha256": "5383d7a8410ba3125622161585f0a26bc5232685e68b24ece068b0bbb3c182b1",
       "kind": "source",
       "upstreamStyleSha256": "01faf79964e5348685b64d6bc65553425fe98b8f5e89d597981c31152c6c555c"
     },

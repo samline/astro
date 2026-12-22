@@ -2,8 +2,7 @@
 
 The private website for `@samline/astro`, embedded separately from the maintained
 starter source. Adapted from samline/package-landing-docs at
-`dd6d8892339690487099aab1246b2b01005df335`. Its visual reference remains Ticker at
-`8a30c9ca8486953fdc2801f0ceff8b17d0cb5615`; see REFERENCE.md and UPSTREAM.md.
+`dd6d8892339690487099aab1246b2b01005df335`. Follow package-landing-docs for current shared design. See REFERENCE.md for local adaptations and UPSTREAM.md for historical sources.
 Template MIT attribution: TEMPLATE-LICENSE.md; font licenses stay with the fonts.
 
 From the repository root: `bun run site:install`, `bun run site:dev`,

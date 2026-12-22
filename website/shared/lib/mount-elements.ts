@@ -17,7 +17,8 @@ const mount = (root: ParentNode) => {
     for (const element of elements) {
       if (!element.isConnected || mounted.has(element)) continue
       mounted.set(element, undefined)
-      // A failing preview must not prevent later menus, tabs or previews from mounting.
+      // One failing setup must not stop later elements (every other preview,
+      // menu or tab group on the page) from mounting.
       try {
         mounted.set(element, setup(element))
         element.dataset.mounted = 'true'
@@ -39,7 +40,11 @@ const observer = new MutationObserver((records) => {
         !removed.some((node) => node.contains(element))
       )
         continue
-      cleanup?.()
+      try {
+        cleanup?.()
+      } catch (error) {
+        console.error('mountElements cleanup failed', element, error)
+      }
       mounted.delete(element)
       delete element.dataset.mounted
     }

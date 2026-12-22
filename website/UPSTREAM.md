@@ -1,4 +1,6 @@
-# Reviewed Ticker changes
+# Historical design provenance
+
+The current reference is [package-landing-docs](https://github.com/samline/package-landing-docs). These notes record the original Ticker imports.
 
 Source: https://github.com/samline/ticker, local sibling ../ticker. Previous reference c74ec91; reviewed performance revision 4d18f4a78d48d7a4a7c2918a0bcd19341f76d08a, plus the synchronization fix at 8a30c9ca8486953fdc2801f0ceff8b17d0cb5615. The visual/code review spans four upstream commits; the synchronization fix and explicitly requested working-tree policy review are recorded separately below. This is not a claim of exhaustive repository auditing.
 
