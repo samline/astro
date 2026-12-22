@@ -243,6 +243,12 @@ export const getStaticPaths = () => ['es-mx', 'es-es'].map(locale => ({params:{l
     assert.match(home, /<meta name="theme-color" content="#3245ff"/)
 
     assert.equal((home.match(/<title>/g) || []).length, 1)
+    const viewports = home.match(/<meta[^>]*name="viewport"[^>]*>/g) ?? []
+    assert.equal(viewports.length, 1)
+    assert.match(
+      viewports[0],
+      /content="width=device-width, initial-scale=1, interactive-widget=resizes-content"/
+    )
     assert.match(home, /<title>Astro<\/title>/)
     assert.ok(home.includes('content="index, follow, max-image-preview:large"'))
     assert.ok(home.includes('property="og:locale" content="en_US"'))

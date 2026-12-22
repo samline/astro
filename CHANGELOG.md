@@ -4,6 +4,13 @@ All notable changes to `@samline/astro` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [7.34.0] - 2026-12-22
+
+### Changed
+
+- New projects request `interactive-widget=resizes-content` in the shared SEO
+  viewport so supporting browsers resize the layout when the keyboard opens.
+
 ## [7.33.1] - 2026-12-21
 
 ### Fixed
