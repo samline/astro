@@ -15,5 +15,6 @@ overrides:
   parse5: 8.1.1
   semver: 7.8.6
   css-what: 8.1.0
+  domutils: 4.1.2
   '@emnapi/core': 1.11.3
   '@emnapi/runtime': 1.11.3
