@@ -177,6 +177,10 @@ test('scopes reconnect once and an open drawer releases its lock on same-batch r
   const trigger = page.locator('[data-menu-trigger]')
   await trigger.click()
   await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-scroll-lock-state',
+    'locked'
+  )
   await page.evaluate(() => {
     const root = document.querySelector('package-site-mobile-menu')!
     const parent = root.parentNode!
@@ -188,9 +192,9 @@ test('scopes reconnect once and an open drawer releases its lock on same-batch r
   expect(
     await page.evaluate(() => getComputedStyle(document.body).position)
   ).not.toBe('fixed')
-  await expect
-    .poll(() => page.evaluate(() => getComputedStyle(document.body).overflow))
-    .not.toBe('hidden')
+  await expect(page.locator('html')).not.toHaveAttribute(
+    'data-scroll-lock-state'
+  )
   expect(
     await page
       .locator('main')
@@ -230,6 +234,10 @@ for (const control of ['menu', 'search']) {
     const trigger = page.locator(`${selector} > button`)
     await trigger.click()
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-scroll-lock-state',
+      'locked'
+    )
     await page.evaluate((selector) => {
       const root = document.querySelector(selector)!
       const parent = root.parentNode!,
@@ -238,9 +246,9 @@ for (const control of ['menu', 'search']) {
       parent.insertBefore(root, next)
     }, selector)
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
-    await expect
-      .poll(() => page.evaluate(() => getComputedStyle(document.body).overflow))
-      .not.toBe('hidden')
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-scroll-lock-state'
+    )
     expect(
       await page
         .locator('main')
