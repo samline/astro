@@ -13,7 +13,7 @@ available. An explicit missing tool fails; never silently change that choice or
 install globals. Later additions preserve the existing project's current tools.
 Adapt scripts, packageManager, install hooks, README and provider configuration
 together. Test three managers across both runtimes. Bun dependency management
-with Vercel requires Bun >=1.4 for scoped overrides; Cloudflare tooling retains
+with Vercel or Netlify requires Bun >=1.4 for scoped overrides; Cloudflare tooling retains
 Node execution.
 
 Keep the working Astro base at the repository root. `packages/cli/template`

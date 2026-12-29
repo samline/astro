@@ -65,7 +65,7 @@ The Node CLI supports npm/pnpm/Bun dependencies independently of Node/Bun script
 Explicit missing tools fail before writes; unattended creation follows a
 recognized launcher, otherwise npm when available. Later additions inspect the
 current manifest/scripts rather than restoring stale metadata. Cloudflare tools
-execute with Node. Bun-managed Vercel dependencies require Bun >=1.4.
+execute with Node. Bun-managed Vercel and Netlify dependencies require Bun >=1.4.
 
 package.json starter records schema/recipe versions, selected features,
 locales and installation state. It is not runtime configuration or permission

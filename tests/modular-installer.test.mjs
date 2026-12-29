@@ -291,7 +291,10 @@ test('add preserves custom layouts, Actions, dependencies, secrets and project c
     await read(directory, '.env.development'),
     'USER_SECRET=keep-this-untouched\n'
   )
-  assert.equal((await json(directory)).packageManager, 'pnpm@12.9.1')
+  assert.equal(
+    (await json(directory)).packageManager,
+    (await json(root)).packageManager
+  )
   const nodeProject = await fixture(t)
   const nodeManifest = await json(nodeProject)
   for (const [name, script] of Object.entries(nodeManifest.scripts))

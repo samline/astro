@@ -1,3 +1,40 @@
+// Keep adapter fixes out of projects that do not ship that adapter.
+export const usesScopedOverrides = (deployment) =>
+  ['vercel', 'netlify'].includes(deployment)
+
+export const projectOverrides = (source, deployment) => {
+  const overrides = Object.fromEntries(
+    Object.entries(source.overrides ?? {}).filter(([name, value]) => {
+      if (typeof value === 'string') return true
+      // Netlify also bundles functions through @vercel/nft.
+      if (name === '@vercel/nft' || name === '@mapbox/node-pre-gyp')
+        return usesScopedOverrides(deployment)
+      return deployment === 'vercel'
+    })
+  )
+  if (deployment === 'netlify') overrides.minimatch = '11.0.29'
+  return overrides
+}
+
+export const workspaceOverrides = (overrides) => {
+  const entries = Object.entries(overrides).flatMap(([parent, value]) =>
+    typeof value === 'string'
+      ? [[parent, value]]
+      : Object.entries(value).map(([name, version]) => [
+          `${parent}>${name}`,
+          version
+        ])
+  )
+  return [
+    'overrides:',
+    ...entries.map(
+      ([name, version]) =>
+        `  ${JSON.stringify(name)}: ${JSON.stringify(version)}`
+    ),
+    ''
+  ].join('\n')
+}
+
 // The selected Forms recipe follows current releases, including newly published majors.
 // Keep the exemption local to these two explicit latest dependencies.
 export const withLatestFormsPolicy = (source = '') => {

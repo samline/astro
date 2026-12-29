@@ -6,28 +6,28 @@ export const deployments = {
   vercel: {
     label: 'Vercel',
     adapter: '@astrojs/vercel',
-    version: '12.0.0',
+    version: '12.0.3',
     identifier: 'vercel',
     options: '{ imageService: false }'
   },
   netlify: {
     label: 'Netlify',
     adapter: '@astrojs/netlify',
-    version: '8.2.14',
+    version: '8.3.1',
     identifier: 'netlify',
     options: '{ imageCDN: false }'
   },
   cloudflare: {
     label: 'Cloudflare Workers',
     adapter: '@astrojs/cloudflare',
-    version: '14.4.10',
+    version: '14.4.11',
     identifier: 'cloudflare',
     options: "{ imageService: 'compile' }"
   },
   custom: {
     label: 'Custom (servidor propio, Node standalone)',
     adapter: '@astrojs/node',
-    version: '11.1.15',
+    version: '11.2.3',
     identifier: 'node',
     options: "{ mode: 'standalone' }"
   }
@@ -117,7 +117,7 @@ export const deploymentManifest = (manifest, deployment, tools) => {
   if (deployment === 'cloudflare') {
     manifest.devDependencies = {
       ...manifest.devDependencies,
-      wrangler: '4.170.0'
+      wrangler: '4.177.0'
     }
     const wrangler = 'node ./node_modules/wrangler/bin/wrangler.js'
     manifest.scripts.deploy = `${buildCommand(tools)} && ${wrangler} deploy`

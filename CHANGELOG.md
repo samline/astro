@@ -4,6 +4,23 @@ All notable changes to `@samline/astro` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [7.35.0] - 2026-12-29
+
+### Changed
+
+- New projects use Astro 7.5.5 and updated deployment adapters, Better Auth,
+  Nodemailer 11, CookieConsent and Vite. Cloudflare retains Wrangler support.
+- Netlify now requires Bun 1.4.0 or newer when Bun manages dependencies, just
+  like Vercel. Projects using npm or pnpm can still run scripts with Bun 1.3.14.
+
+### Fixed
+
+- New projects apply patched CSS selector dependencies across all deployment
+  profiles, patch function bundling dependencies on Vercel and Netlify,
+  and use the starter’s pnpm pin when launched with pnpm 12.0–12.9.
+- Read separate regular and italic Unicode ranges from Fontsource 6 and avoid
+  unused demo header variables when the language picker is omitted.
+
 ## [7.34.0] - 2026-12-22
 
 ### Changed

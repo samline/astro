@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,7 +24,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const template = path.join(root, 'packages/cli/template')
 const kitVersion = (await json(root)).version
 const tools = selectTools({ pnpm: '12.9.1', bun: '1.3.14', npm: '11.2.0' })
-const fixture = async (t, deployment = 'vercel') => {
+const fixture = async (t, deployment = 'vercel', selected = tools) => {
   const parent = await mkdtemp(path.join(tmpdir(), 'samline-config-test-'))
   t.after(() => rm(parent, { recursive: true, force: true }))
   const destination = path.join(parent, 'site')
@@ -32,7 +32,7 @@ const fixture = async (t, deployment = 'vercel') => {
     template,
     destination,
     kitVersion,
-    tools,
+    tools: selected,
     deployment
   })
   return destination
@@ -179,29 +179,16 @@ test('adding CAPTCHA preserves schema comments containing commas and emits a val
   }
 })
 
-test('Vercel security policy follows the selected installer in all four tool combinations and other adapters omit it', async (t) => {
-  const directory = await mkdtemp(path.join(tmpdir(), 'samline-policy-test-'))
-  t.after(() => rm(directory, { recursive: true, force: true }))
-  const catalog = path.join(directory, 'catalog')
-  await cp(template, catalog, { recursive: true })
-  const source = await json(catalog)
-  source.overrides = (await json(root)).overrides
-  await writeFile(path.join(catalog, 'package.json'), JSON.stringify(source))
-  for (const pnpm of [true, false]) {
-    for (const bun of [true, false]) {
+for (const pnpm of [true, false]) {
+  for (const bun of [true, false]) {
+    test(`Vercel dependency policy with pnpm=${pnpm}, bun=${bun}`, async (t) => {
+      const source = await json(root)
       const selected = selectTools({
         npm: '11.2.0',
         ...(pnpm ? { pnpm: '12.9.1' } : {}),
         ...(bun ? { bun: '1.3.14' } : {})
       })
-      const destination = path.join(directory, `site-${pnpm}-${bun}`)
-      await createProject({
-        template: catalog,
-        destination,
-        kitVersion,
-        tools: selected,
-        deployment: 'vercel'
-      })
+      const destination = await fixture(t, 'vercel', selected)
       const manifest = await json(destination)
       assert.equal(manifest.license, undefined)
       assert.equal(manifest.dependencies.astro, source.dependencies.astro)
@@ -217,33 +204,34 @@ test('Vercel security policy follows the selected installer in all four tool com
           /@vercel\/routing-utils>path-to-regexp@>=6\.0\.0 <6\.3\.0/
         )
         assert.match(workspace, /@vercel\/cli-config>zod@>=4\.0\.0 <4\.6\.6/)
-        assert.match(workspace, /@vercel\/nft>glob@>=9\.0\.0 <14\.0\.2/)
+        assert.match(workspace, /@vercel\/nft>glob@>=9\.0\.0 <14\.0\.6/)
         assert.match(workspace, /6\.3\.0/)
         assert.match(workspace, /4\.6\.7/)
-        assert.match(workspace, /14\.0\.3/)
+        assert.match(workspace, /14\.0\.9/)
       } else {
         assert.deepEqual(manifest.overrides, source.overrides)
         assert.equal(await exists(destination, 'pnpm-workspace.yaml'), false)
       }
-    }
-  }
-  for (const deployment of ['static', 'netlify', 'cloudflare', 'custom']) {
-    const destination = path.join(directory, deployment)
-    await createProject({
-      template: catalog,
-      destination,
-      kitVersion,
-      tools,
-      deployment
     })
-    assert.equal((await json(destination)).overrides, undefined)
-    if (await exists(destination, 'pnpm-workspace.yaml'))
-      assert.doesNotMatch(
-        await read(destination, 'pnpm-workspace.yaml'),
-        /overrides|@vercel/
-      )
   }
-})
+}
+for (const deployment of ['static', 'netlify', 'cloudflare', 'custom']) {
+  test(`${deployment} keeps shared fixes and only relevant adapter overrides`, async (t) => {
+    const destination = await fixture(t, deployment)
+    assert.equal((await json(destination)).overrides, undefined)
+    const workspace = await read(destination, 'pnpm-workspace.yaml')
+    assert.doesNotMatch(workspace, /@vercel\/(routing-utils|cli-config)/)
+    if (deployment === 'netlify') {
+      assert.match(workspace, /"minimatch": "11\.0\.29"/)
+      assert.match(workspace, /@vercel\/nft>glob/)
+      assert.match(workspace, /@mapbox\/node-pre-gyp>tar/)
+    } else assert.doesNotMatch(workspace, /@vercel|@mapbox/)
+    assert.match(workspace, /"css-what": "8\.1\.0"/)
+    assert.match(workspace, /"domutils": "4\.1\.2"/)
+    if (['cloudflare', 'netlify'].includes(deployment))
+      assert.match(workspace, /allowBuilds:[\s\S]*esbuild: true/)
+  })
+}
 
 test('adding Welcome rejects occupied route identities and paths without writing any project file', async (t) => {
   for (const conflict of ['name', 'path']) {

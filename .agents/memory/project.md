@@ -75,7 +75,7 @@ unsupported registrations remain explicit inactive examples.
 
 The Vercel profile uses scoped dependency overrides. Package-manager overrides
 cannot replace a dependency's internally bundled code; reassess bundled code when
-changing the parent dependency. Bun-managed Vercel dependencies require Bun >=1.4.
+changing the parent dependency. Bun-managed Vercel and Netlify dependencies require Bun >=1.4.
 Cloudflare tooling retains Node execution.
 
 src/config/routes.ts owns shared typed route names. Each locale owns editable

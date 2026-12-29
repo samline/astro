@@ -8,7 +8,12 @@ import {
   rm,
   symlink
 } from 'node:fs/promises'
-import { withLatestFormsPolicy } from './dependency-policy.mjs'
+import {
+  projectOverrides,
+  usesScopedOverrides,
+  workspaceOverrides,
+  withLatestFormsPolicy
+} from './dependency-policy.mjs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import {
@@ -75,6 +80,9 @@ export const projectManifest = (
   deployment,
   selected
 ) => {
+  // A vulnerable pnpm 12 launcher must not become the new project's pin.
+  if (tools.manager === 'pnpm' && /^12\.[0-9]\./.test(tools.managerVersion))
+    tools = { ...tools, managerVersion: source.packageManager.split('@')[1] }
   const bun = tools.runtime === 'bun'
   const astro =
     deployment === 'cloudflare'
@@ -109,7 +117,7 @@ export const projectManifest = (
     packageManager: `${tools.manager}@${tools.managerVersion}`,
     engines: {
       node: source.engines.node,
-      ...(tools.manager === 'bun' && deployment === 'vercel'
+      ...(tools.manager === 'bun' && usesScopedOverrides(deployment)
         ? { bun: '>=1.4.0' }
         : bun || tools.manager === 'bun'
           ? { bun: source.engines.bun }
@@ -138,10 +146,8 @@ export const projectManifest = (
             deployment === 'cloudflare' ? ['esbuild', 'workerd'] : ['esbuild']
         }
       : {}),
-    ...(['npm', 'bun'].includes(tools.manager) &&
-    deployment === 'vercel' &&
-    source.overrides
-      ? { overrides: source.overrides }
+    ...(tools.manager !== 'pnpm'
+      ? { overrides: projectOverrides(source, deployment) }
       : {}),
     starter: {
       version: kitVersion,
@@ -213,11 +219,11 @@ export const createProject = async ({
   ...options
 }) => {
   deploymentProfile(deployment)
-  if (tools.manager === 'bun' && deployment === 'vercel') {
+  if (tools.manager === 'bun' && usesScopedOverrides(deployment)) {
     const [major, minor] = tools.managerVersion.split('.').map(Number)
     if (major < 1 || (major === 1 && minor < 4))
       throw new Error(
-        'Vercel with Bun as package manager requires Bun 1.4.0 or newer for scoped dependency overrides. Upgrade Bun or choose npm/pnpm.'
+        `${deploymentProfile(deployment).label} with Bun as package manager requires Bun 1.4.0 or newer for scoped dependency overrides. Upgrade Bun or choose npm/pnpm.`
       )
   }
   const origin = siteOrigin(site)
@@ -388,32 +394,16 @@ export const createProject = async ({
           ]
         ])
       )
-    if (tools.manager === 'pnpm' && deployment === 'vercel' && source.overrides)
-      await applyFiles(
-        stage,
-        new Map([
-          [
-            'pnpm-workspace.yaml',
-            '# Scoped fixes for the selected Vercel adapter dependencies.\noverrides:\n' +
-              Object.entries(source.overrides)
-                .flatMap(([parent, dependencies]) =>
-                  Object.entries(dependencies).map(
-                    ([name, version]) =>
-                      `  ${JSON.stringify(`${parent}>${name}`)}: ${JSON.stringify(version)}`
-                  )
-                )
-                .join('\n') +
-              '\n'
-          ]
-        ])
-      )
-    if (
-      tools.manager === 'pnpm' &&
-      manifest.dependencies['@samline/forms'] === 'latest'
-    ) {
+    if (tools.manager === 'pnpm') {
       const file = 'pnpm-workspace.yaml'
       const current = (await exists(stage, file)) ? await read(stage, file) : ''
-      await applyFiles(stage, new Map([[file, withLatestFormsPolicy(current)]]))
+      const workspace =
+        current + workspaceOverrides(projectOverrides(source, deployment))
+      const policy =
+        manifest.dependencies['@samline/forms'] === 'latest'
+          ? withLatestFormsPolicy(workspace)
+          : workspace
+      await applyFiles(stage, new Map([[file, policy]]))
     }
     let env = await environmentExample(
       template,

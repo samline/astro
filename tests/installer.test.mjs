@@ -19,7 +19,9 @@ import { selectTools } from '../packages/cli/lib/process.mjs'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const template = path.join(root, 'packages/cli/template')
 const readJSON = async (file) => JSON.parse(await readFile(file, 'utf8'))
-const kitVersion = (await readJSON(path.join(root, 'package.json'))).version
+const { version: kitVersion, packageManager } = await readJSON(
+  path.join(root, 'package.json')
+)
 
 const temporary = async (t) => {
   const directory = await mkdtemp(path.join(tmpdir(), 'astro-kit-test-'))
@@ -51,9 +53,10 @@ for (const pnpm of [true, false]) {
       assert.equal(pkg.version, '0.0.1')
       assert.equal(pkg.private, true)
       assert.equal(pkg.starter.version, kitVersion)
+      assert.equal(pkg.packageManager, pnpm ? packageManager : 'npm@11.2.0')
       assert.equal(
-        pkg.packageManager,
-        `${manager}@${pnpm ? '12.9.1' : '11.2.0'}`
+        pkg.starter.tools.managerVersion,
+        pkg.packageManager.split('@')[1]
       )
       assert.equal(
         pkg.scripts.build,

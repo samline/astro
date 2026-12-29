@@ -12,7 +12,7 @@ import { exists, json, read } from '../packages/cli/lib/files.mjs'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const template = path.join(root, 'packages/cli/template')
 const kitVersion = (await json(root)).version
-const versions = { npm: '11.2.0', pnpm: '12.9.1', bun: '1.4.4' }
+const versions = { npm: '11.2.0', pnpm: '12.10.1', bun: '1.4.4' }
 
 test(
   'consumer manager and runtime choices configure all adapters and survive later additions',
@@ -178,25 +178,26 @@ test(
   }
 )
 
-test('older Bun cannot silently omit the Vercel dependency policy or write files', async (t) => {
-  const parent = await mkdtemp(path.join(tmpdir(), 'samline-bun-compat-'))
-  t.after(() => rm(parent, { recursive: true, force: true }))
-  const destination = path.join(parent, 'site')
-  await assert.rejects(
-    createProject({
-      template,
-      destination,
-      kitVersion,
-      deployment: 'vercel',
-      tools: selectTools(
-        { ...versions, bun: '1.3.14' },
-        { manager: 'bun', runtime: 'node' }
-      )
-    }),
-    /requires Bun 1.4.0/
-  )
-  assert.equal(await exists(destination, 'package.json'), false)
-})
+for (const deployment of ['vercel', 'netlify'])
+  test(`older Bun cannot silently omit the ${deployment} dependency policy or write files`, async (t) => {
+    const parent = await mkdtemp(path.join(tmpdir(), 'samline-bun-compat-'))
+    t.after(() => rm(parent, { recursive: true, force: true }))
+    const destination = path.join(parent, 'site')
+    await assert.rejects(
+      createProject({
+        template,
+        destination,
+        kitVersion,
+        deployment,
+        tools: selectTools(
+          { ...versions, bun: '1.3.14' },
+          { manager: 'bun', runtime: 'node' }
+        )
+      }),
+      /requires Bun 1.4.0/
+    )
+    assert.equal(await exists(destination, 'package.json'), false)
+  })
 
 test(
   'creation through npm installs with the chosen manager without inheriting npm identity',

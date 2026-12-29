@@ -56,10 +56,12 @@ integrations. Language presets are `en-us`, `es-mx` and `es-es`; you can enter
 another language. Only selected integrations and their dependencies are included.
 
 Choose **npm, pnpm or Bun for dependencies** and **Node.js or Bun for scripts**.
+New projects launched with pnpm 12.0–12.9 use the starter's patched pnpm
+version. Existing projects keep their package manager when adding integrations.
 The wizard lists available tools. Use `--package-manager` and `--runtime` to make
 those choices in unattended commands. Selected tools must already be installed;
 the installer never installs global tools. Bun dependency management with the
-Vercel profile requires Bun 1.4.0 or newer.
+Vercel or Netlify profile requires Bun 1.4.0 or newer.
 
 For a minimal, noninteractive static project:
 

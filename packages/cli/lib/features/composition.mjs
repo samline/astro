@@ -146,6 +146,14 @@ export const demoHeader = async (template, selected) => {
       '---\n' +
       removeImports(source.slice(4, end), [module]) +
       source.slice(end)
+    if (feature === 'language-picker') {
+      source = replaceOnce(source, 'const { pageRoute } = Astro.props', '')
+      source = replaceOnce(
+        source,
+        'const path = links.find((item) => item.current)?.path ?? homePath',
+        ''
+      )
+    }
     source = replaceOnce(
       source,
       name === 'ThemeSwitch'

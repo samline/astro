@@ -83,7 +83,10 @@ const label = 'A "quoted" <label>'
   assert.match(decorative, /data-astro-cid-/)
   for (const index of [1, 2]) {
     assert.match(icons[index][1], /role="img"/)
-    assert.match(icons[index][1], /aria-label="A &quot;quoted&quot; <label>"/)
+    assert.match(
+      icons[index][1],
+      /aria-label="A &quot;quoted&quot; &lt;label>"/
+    )
     assert.doesNotMatch(icons[index][1], /aria-hidden=/)
   }
   assert.match(icons[1][1], /width="2em" height="2em"/)

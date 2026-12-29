@@ -16,7 +16,7 @@ The installer requires **Node 22.23.4 or newer**. Choose npm, pnpm or Bun for
 dependency installation, and Node.js or Bun for the generated scripts. These
 are your project's choices, independent of the tools used to maintain this
 repository. Node and npm alone are enough to start. When Bun manages dependencies for a
-Vercel project, use Bun 1.4.0 or newer so scoped dependency overrides are applied.
+Vercel or Netlify project, use Bun 1.4.0 or newer so scoped dependency overrides are applied.
 
 Run the following from the folder that will contain your new project:
 
@@ -93,17 +93,17 @@ pnpm install
 bun run kit:pack
 ```
 
-Use the archive filename printed by `kit:pack`. For version 7.34.0,
+Use the archive filename printed by `kit:pack`. For version 7.35.0,
 create a project next to the checkout with:
 
 ```sh
-npm exec --yes --package ./artifacts/samline-astro-7.34.0.tgz -- samline-astro ../my-site --minimal --deploy static --no-install
+npm exec --yes --package ./artifacts/samline-astro-7.35.0.tgz -- samline-astro ../my-site --minimal --deploy static --no-install
 ```
 
 While still in the checkout, the same archive can add a feature to that project:
 
 ```sh
-npm exec --yes --package ./artifacts/samline-astro-7.34.0.tgz -- samline-astro add themes --cwd ../my-site --no-install
+npm exec --yes --package ./artifacts/samline-astro-7.35.0.tgz -- samline-astro add themes --cwd ../my-site --no-install
 ```
 
 Then enter `../my-site`, install dependencies using its generated instructions,
